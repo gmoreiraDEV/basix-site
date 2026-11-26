@@ -6,7 +6,7 @@ import Footer from "@/components/footer"
 export const metadata: Metadata = {
   title: "Política de Privacidade | Basix Digital",
   description:
-    "Política de Privacidade da Basix Digital: saiba como tratamos e protegemos os seus dados.",
+    "Veja quais dados a Basix recebe pelo site, como os usa e como falar conosco sobre eles.",
 }
 
 export default function PolicyPage() {
@@ -49,7 +49,7 @@ export default function PolicyPage() {
               <h2 className="text-xl font-semibold text-white">
                 3. Como usamos os dados
               </h2>
-              <p>Utilizamos os dados para:</p>
+              <p>Usamos os dados para:</p>
               <ul className="list-disc space-y-1 pl-6">
                 <li>responder solicitações e dúvidas;</li>
                 <li>entrar em contato sobre nossos serviços;</li>
@@ -95,8 +95,8 @@ export default function PolicyPage() {
                 7. Contato
               </h2>
               <p>
-                Para solicitações relacionadas a esta política, utilize nossos
-                canais oficiais de contato disponíveis no site.
+                Para solicitar acesso, correção ou exclusão dos seus dados,
+                escreva para o e-mail abaixo.
               </p>
               <p>
                 E-mail:{" "}

@@ -13,7 +13,7 @@ export default function Header() {
         </div>
         <a href="#go-to-ai">
           <Button className="bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105 animate-fade-in">
-            Quero aplicar IA no meu negócio
+            Organizar meus leads
           </Button>
         </a>
       </div>

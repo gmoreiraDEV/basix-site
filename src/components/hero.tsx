@@ -51,20 +51,19 @@ export function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-left max-w-[320px] md:max-w-none">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
-              IA sem complicação para{" "}
-              <span className="text-[#F244C4]">profissionais e empresas</span>
+              Saiba qual lead precisa de atenção e{" "}
+              <span className="text-[#F244C4]">o que fazer depois</span>
             </h1>
             <p className="text-xl text-gray-300 mb-8 leading-relaxed animate-slide-up-delayed">
-              Transforme sua rotina com IA. Mais clientes, mais produtividade,
-              menos complicação — feito sob medida para profissionais e pequenas
-              empresas.
+              A Basix organiza contatos, propostas e follow-ups num processo
+              comercial que sua equipe consegue acompanhar.
             </p>
             <a href="#go-to-ai">
               <Button
                 size="lg"
                 className="w-auto md:w-full break-words bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-6 py-3 rounded-full text-base sm:text-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-[#F244C4]/25"
               >
-                Quero aplicar IA no meu negócio
+                Quero organizar meus leads
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
             </a>

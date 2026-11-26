@@ -19,9 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Basix Digital | IA trabalhando dentro da sua empresa",
+  title: "Basix Digital | CRM e automações para vendas",
   description:
-    "A Basix identifica oportunidades e implementa automações com inteligência artificial na operação da sua empresa, com acompanhamento próximo.",
+    "Organize seus leads, propostas e follow-ups com CRM e automações da Basix. Veja quem precisa de atenção e qual é o próximo passo.",
 };
 
 export default function RootLayout({

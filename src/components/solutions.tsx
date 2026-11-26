@@ -7,7 +7,7 @@ export function Solutions() {
         <section className="py-20 px-4">
             <div className="container mx-auto max-w-6xl">
                 <h2 className="text-4xl font-bold text-white text-center mb-16">
-                    Nossos <span className="text-[#F244C4]">Serviços</span>
+                    Um processo comercial <span className="text-[#F244C4]">mais organizado</span>
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8">
                     <Card className="bg-white/5 border-[#F244C4]/30 backdrop-blur-sm">
@@ -15,15 +15,14 @@ export function Solutions() {
                             <div className="w-12 h-12 bg-[#F244C4]/20 rounded-lg flex items-center justify-center mb-4">
                                 <Target className="h-6 w-6 text-[#F244C4]" />
                             </div>
-                            <CardTitle className="text-2xl text-white">Consultoria de IA</CardTitle>
+                            <CardTitle className="text-2xl text-white">Basix Lead</CardTitle>
                             <CardDescription className="text-gray-300 text-lg">
-                                Diagnóstico estratégico + plano de ação + protótipo prático
+                                CRM para reunir e acompanhar seus contatos
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-gray-300">
                             <p>
-                                Analisamos seu negócio, identificamos oportunidades de IA e criamos um plano personalizado com
-                                implementação prática.
+                                Capture, organize e qualifique leads num só lugar. Sua equipe vê quem está em atendimento e qual é o próximo passo.
                             </p>
                         </CardContent>
                     </Card>
@@ -33,14 +32,14 @@ export function Solutions() {
                             <div className="w-12 h-12 bg-[#F244C4]/20 rounded-lg flex items-center justify-center mb-4">
                                 <Users className="h-6 w-6 text-[#F244C4]" />
                             </div>
-                            <CardTitle className="text-2xl text-white">Mentoria em IA</CardTitle>
+                            <CardTitle className="text-2xl text-white">Basix Flow e Basix Scale</CardTitle>
                             <CardDescription className="text-gray-300 text-lg">
-                                Programa de 6 semanas com encontros ao vivo, templates e projeto prático
+                                Acompanhamento do follow-up e da rotina de vendas
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-gray-300">
                             <p>
-                                Acompanhamento personalizado para implementar IA no seu dia a dia com suporte contínuo e resultados práticos já nas primeiras semanas.
+                                Automatize propostas, follow-ups e agendamentos. Acompanhe o comercial em painéis e retome conversas pelo WhatsApp.
                             </p>
                         </CardContent>
                     </Card>

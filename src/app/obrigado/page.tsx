@@ -44,7 +44,7 @@ export default function ObrigadoPage() {
           </Link>
           <Link href="/#go-to-ai">
             <Button className="bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105">
-              Quero aplicar IA no meu negócio
+              Organizar meus leads
             </Button>
           </Link>
         </div>
@@ -62,15 +62,15 @@ export default function ObrigadoPage() {
 
             <div className="space-y-4">
               <p className="text-sm uppercase tracking-[0.2em] text-[#F244C4]">
-                Mensagem enviada
+                Contato recebido
               </p>
               <h1 className="text-3xl md:text-4xl font-bold leading-tight">
-                Obrigado por confiar na Basix Digital
+                Vamos conversar sobre seu processo comercial
               </h1>
               <p className="text-lg text-gray-200 max-w-3xl mx-auto">
-                Recebemos o seu formulário e nossa equipe já está analisando sua
-                mensagem. Em breve entraremos em contato com orientações
-                personalizadas para aplicar IA no seu negócio.
+                Recebemos seus dados e o que você contou sobre o acompanhamento
+                dos seus leads. A equipe Basix vai entrar em contato para entender
+                como sua operação funciona hoje.
               </p>
             </div>
 
@@ -80,26 +80,24 @@ export default function ObrigadoPage() {
                   O que acontece agora?
                 </h3>
                 <p className="text-gray-200 text-base">
-                  Responderemos em até 1 dia útil com um plano inicial e
-                  próximos passos para a sua demanda.
+                  Vamos conversar sobre como sua equipe recebe contatos, prepara
+                  propostas e acompanha cada oportunidade.
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                 <h3 className="text-xl font-semibold mb-2 text-white">
-                  Precisa de agilidade?
+                  Quer falar agora?
                 </h3>
                 <p className="text-gray-200 text-base">
-                  Prefere falar agora? Nosso time está disponível para tirar
-                  dúvidas rápidas no WhatsApp.
+                  Se preferir, conte seu caso direto pelo WhatsApp.
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                 <h3 className="text-xl font-semibold mb-2 text-white">
-                  Continue explorando
+                  Veja como a Basix organiza o comercial
                 </h3>
                 <p className="text-gray-200 text-base">
-                  Volte para a página inicial e descubra outras formas de
-                  destravar resultados com IA.
+                  Conheça o CRM, as automações de follow-up e os painéis da Basix.
                 </p>
               </div>
             </div>
@@ -107,7 +105,7 @@ export default function ObrigadoPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center w-full">
               <Link href="/">
                 <Button className="w-full sm:w-auto bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
-                  Voltar para a página inicial
+                  Conhecer a Basix
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>

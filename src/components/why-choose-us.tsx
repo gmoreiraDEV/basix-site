@@ -5,16 +5,16 @@ export function WhyChooseUs() {
         <section className="py-20 px-4 bg-white/5">
             <div className="container mx-auto max-w-6xl">
                 <h2 className="text-4xl font-bold text-white text-center mb-16">
-                    Por que escolher a <span className="text-[#F244C4]">Basix Digital?</span>
+                    O que sua equipe passa a <span className="text-[#F244C4]">acompanhar</span>
                 </h2>
                 <div className="grid md:grid-cols-3 gap-8">
                     <div className="text-center">
                         <div className="w-16 h-16 bg-[#F244C4]/20 rounded-full flex items-center justify-center mx-auto mb-6">
                             <Zap className="h-8 w-8 text-[#F244C4]" />
                         </div>
-                        <h3 className="text-xl font-semibold text-white mb-4">Ganhe tempo e produtividade</h3>
+                        <h3 className="text-xl font-semibold text-white mb-4">Leads e histórico</h3>
                         <p className="text-gray-300">
-                            Automatize tarefas repetitivas e foque no que realmente importa para seu negócio.
+                            Encontre os dados e conversas de cada oportunidade no CRM.
                         </p>
                     </div>
 
@@ -22,9 +22,9 @@ export function WhyChooseUs() {
                         <div className="w-16 h-16 bg-[#F244C4]/20 rounded-full flex items-center justify-center mx-auto mb-6">
                             <Target className="h-8 w-8 text-[#F244C4]" />
                         </div>
-                        <h3 className="text-xl font-semibold text-white mb-4">Aumente vendas e organize processos</h3>
+                        <h3 className="text-xl font-semibold text-white mb-4">Propostas e follow-ups</h3>
                         <p className="text-gray-300">
-                            Otimize seus processos comerciais e organizacionais com soluções inteligentes.
+                            Veja o que foi enviado e qual contato precisa de retorno.
                         </p>
                     </div>
 
@@ -32,9 +32,9 @@ export function WhyChooseUs() {
                         <div className="w-16 h-16 bg-[#F244C4]/20 rounded-full flex items-center justify-center mx-auto mb-6">
                             <Brain className="h-8 w-8 text-[#F244C4]" />
                         </div>
-                        <h3 className="text-xl font-semibold text-white mb-4">Use IA sem ser técnico</h3>
+                        <h3 className="text-xl font-semibold text-white mb-4">Visão do comercial</h3>
                         <p className="text-gray-300">
-                            Implementações práticas e acessíveis, sem necessidade de conhecimento técnico avançado.
+                            Acompanhe oportunidades, etapas e próximos passos em painéis.
                         </p>
                     </div>
                 </div>

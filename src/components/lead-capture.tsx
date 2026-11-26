@@ -56,20 +56,20 @@ export function LeadCapture() {
       const data = await response.json();
 
       if (data.status === "success") {
-        toast.success("Obrigado por se inscrever! Em breve entraremos em contato.");
+        toast.success("Contato enviado. A equipe Basix vai falar com você.");
         router.push("/obrigado");
       } else if (data.status === "duplicate") {
         toast.info(
-          data.message ?? "Este e-mail já foi registrado. Responderemos em breve."
+          data.message ?? "Este e-mail já está cadastrado."
         );
       } else {
         toast.error(
-          "Ocorreu um erro ao enviar o formulário. Por favor, tente novamente."
+          "Não foi possível enviar agora. Tente novamente em alguns minutos."
         );
       }
     } catch (err) {
       console.error(err);
-      toast.error("Ocorreu um erro ao enviar o formulário. Por favor, tente novamente.");
+      toast.error("Não foi possível enviar agora. Tente novamente em alguns minutos.");
     } finally {
       reset();
     }
@@ -81,11 +81,11 @@ export function LeadCapture() {
         <Card className="bg-white/10 border-[#F244C4]/30 backdrop-blur-sm">
           <CardHeader className="text-center">
             <CardTitle className="text-3xl text-white mb-4">
-              Vamos encontrar um processo para melhorar com IA?
+              Onde seus leads ficam pelo caminho?
             </CardTitle>
             <CardDescription className="text-gray-300 text-lg">
-              Conte um pouco sobre sua operação. A equipe Basix entra em contato
-              para entender o cenário e conversar sobre um próximo passo prático.
+              Conte como sua equipe recebe contatos e acompanha propostas. A Basix
+              entra em contato para conversar sobre o seu processo comercial.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -133,12 +133,12 @@ export function LeadCapture() {
                   htmlFor="challenge"
                   className="text-white/80 font-medium"
                 >
-                  Qual tarefa ou processo mais toma tempo hoje? *
+                  Em que etapa você mais perde o acompanhamento? *
                 </Label>
                 <Textarea
                   {...register("challenge")}
                   id="challenge"
-                  placeholder="Descreva qual é o principal desafio do seu negócio atualmente..."
+                  placeholder="Ex.: enviamos propostas, mas esquecemos de retomar a conversa."
                   required
                   rows={4}
                   className="bg-white/10 border-[#F244C4]/30 text-white placeholder:text-white/80 transition-all duration-200 focus:ring-2 focus:ring-accent resize-none"
@@ -148,7 +148,7 @@ export function LeadCapture() {
                 type="submit"
                 className="w-full bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold py-3 rounded-full md:col-span-2"
               >
-                Quero aplicar IA no meu negócio
+                Quero organizar meus leads
               </Button>
             </form>
           </CardContent>

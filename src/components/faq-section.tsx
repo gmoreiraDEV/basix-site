@@ -12,18 +12,18 @@ import { HelpCircleIcon } from "lucide-react";
 const faqs = [
     {
         id: "item-1",
-        question: "É técnico?",
-        answer: "Não, absolutamente não! A Basix foi criada especificamente para empreendedores que não têm conhecimento técnico. Nossa plataforma é 100% visual e intuitiva, com interface drag-and-drop e processos automatizados. Você não precisa escrever uma única linha de código ou entender conceitos complexos de programação."
+        question: "A Basix é um sistema ou um serviço?",
+        answer: "A Basix reúne CRM e automações para organizar o processo comercial. Na conversa inicial, definimos quais ferramentas e etapas fazem sentido para sua operação."
     },
     {
         id: "item-2",
-        question: "Preciso saber programar?",
-        answer: "De forma alguma! Este é um dos nossos principais diferenciais. Desenvolvemos a Basix pensando em empreendedores focados no negócio, não na tecnologia. Tudo é configurado através de interfaces visuais simples, formulários intuitivos e assistentes que te guiam passo a passo. Nossa equipe cuida de toda a parte técnica para você."
+        question: "Preciso trocar as ferramentas que já uso?",
+        answer: "Depende dos sistemas e do processo atual. Primeiro mapeamos o que sua equipe usa; depois avaliamos como conectar ou organizar as etapas."
     },
     {
         id: "item-3",
-        question: "Em quanto tempo vejo resultado?",
-        answer: "Os primeiros resultados começam a aparecer em 7-15 dias após a implementação completa. No primeiro mês, você já terá dados concretos sobre leads gerados e oportunidades criadas. O retorno do investimento geralmente acontece entre 30-60 dias, dependendo do seu segmento e implementação das estratégias recomendadas."
+        question: "A IA fala direto com meus clientes?",
+        answer: "Cada fluxo é configurado com você. Podemos definir o que a IA prepara e em quais etapas a equipe precisa revisar antes de enviar."
     }
 ];
 
@@ -40,7 +40,7 @@ export function FAQSection() {
                             Dúvidas Frequentes
                         </h2>
                         <p className="text-xl text-neutral-600">
-                            Esclarecemos as principais questões sobre a Basix
+                            Respostas sobre CRM e automações da Basix
                         </p>
                     </div>
 
@@ -73,7 +73,7 @@ export function FAQSection() {
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <a
-                                href="https://wa.me/5511999999999"
+                                href="https://wa.me/5511991359596"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center px-6 py-3 bg-accent hover:bg-accent/80 text-white font-semibold rounded-lg transition-colors duration-200"
@@ -81,7 +81,7 @@ export function FAQSection() {
                                 Falar no WhatsApp
                             </a>
                             <a
-                                href="mailto:contato@basix.com.br"
+                                href="mailto:dev@basixdigital.com.br"
                                 className="inline-flex items-center justify-center px-6 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold rounded-lg transition-colors duration-200"
                             >
                                 Enviar E-mail

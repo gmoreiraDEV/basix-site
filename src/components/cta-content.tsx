@@ -6,10 +6,10 @@ export function CTAContent() {
         <section className="py-20 px-4 bg-gradient-to-r from-[#F244C4]/20 to-[#EF1BF2]/20">
             <div className="container mx-auto max-w-4xl text-center">
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-8">
-                    Está pronto para transformar seu negócio com IA?
+                    Quer saber onde seus leads ficam pelo caminho?
                 </h2>
                 <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-                    Comece hoje mesmo a aplicar IA no seu negócio. Primeiro passo grátis: diagnóstico inicial sem compromisso.
+                    Conte como sua equipe recebe contatos e acompanha propostas. A gente conversa sobre como organizar esse processo.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                     <a href="https://wa.me/5511991359596">
@@ -17,7 +17,7 @@ export function CTAContent() {
                             size="lg"
                             className="bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-8 py-4 rounded-full text-lg"
                         >
-                            Fale com a Basix Digital
+                            Conversar sobre meu comercial
                             <MessageCircle className="ml-2 h-5 w-5" />
                         </Button>
                     </a>

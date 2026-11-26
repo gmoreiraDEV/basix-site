@@ -6,7 +6,7 @@ import Footer from "@/components/footer"
 export const metadata: Metadata = {
   title: "Termos de Uso | Basix Digital",
   description:
-    "Termos de Uso da Basix Digital: condições para navegação e utilização do site.",
+    "Regras para navegar pelo site e usar as informações publicadas pela Basix Digital.",
 }
 
 export default function TermsPage() {
@@ -92,8 +92,7 @@ export default function TermsPage() {
                 7. Contato
               </h2>
               <p>
-                Para dúvidas sobre estes termos, utilize nossos canais oficiais de
-                atendimento disponíveis no site.
+                Para dúvidas sobre estes termos, escreva para o e-mail abaixo.
               </p>
               <p>
                 E-mail:{" "}

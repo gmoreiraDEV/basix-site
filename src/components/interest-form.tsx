@@ -56,20 +56,20 @@ export function InterestForm() {
                             <RocketIcon className="w-8 h-8 text-white" />
                         </div>
                         <h2 className="text-4xl font-bold text-neutral-900 mb-4">
-                            Pronto para acelerar seu negócio?
+                            Onde o processo comercial trava?
                         </h2>
                         <p className="text-xl text-neutral-600">
-                            Preencha o formulário abaixo e nossa equipe entrará em contato em até 24h
+                            Conte como sua equipe recebe contatos e acompanha propostas.
                         </p>
                     </div>
 
                     <Card className="shadow-2xl border-0">
                         <CardHeader className="text-center pb-6">
                             <CardTitle className="text-2xl font-bold text-neutral-900">
-                                Formulário de Interesse
+                                Conversa sobre seu processo
                             </CardTitle>
                             <CardDescription className="text-neutral-600">
-                                Conte-nos mais sobre seu negócio para oferecermos a melhor solução
+                                A gente conversa sobre o que organizar primeiro.
                             </CardDescription>
                         </CardHeader>
 
@@ -111,7 +111,7 @@ export function InterestForm() {
 
                                 <div className="space-y-2">
                                     <Label htmlFor="challenge" className="text-neutral-700 font-medium">
-                                        Maior Desafio Hoje *
+                                        Em que etapa você mais perde o acompanhamento? *
                                     </Label>
                                     <Textarea
                                         id="challenge"
@@ -172,7 +172,7 @@ export function InterestForm() {
                                     ) : (
                                         <div className="flex items-center gap-2">
                                             <SendIcon className="w-5 h-5" />
-                                            Quero começar com a Basix
+                                            Quero organizar meus leads
                                         </div>
                                     )}
                                 </Button>
