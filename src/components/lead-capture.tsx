@@ -81,11 +81,11 @@ export function LeadCapture() {
         <Card className="bg-white/10 border-[#F244C4]/30 backdrop-blur-sm">
           <CardHeader className="text-center">
             <CardTitle className="text-3xl text-white mb-4">
-              Descubra como a IA pode transformar seu negócio
+              Vamos encontrar um processo para melhorar com IA?
             </CardTitle>
             <CardDescription className="text-gray-300 text-lg">
-              Deixe seus dados e entraremos em contato com orientações práticas
-              e oportunidades exclusivas.
+              Conte um pouco sobre sua operação. A equipe Basix entra em contato
+              para entender o cenário e conversar sobre um próximo passo prático.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -133,7 +133,7 @@ export function LeadCapture() {
                   htmlFor="challenge"
                   className="text-white/80 font-medium"
                 >
-                  Maior Desafio Hoje *
+                  Qual tarefa ou processo mais toma tempo hoje? *
                 </Label>
                 <Textarea
                   {...register("challenge")}

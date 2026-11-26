@@ -19,9 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Basix Digital - IA sem complicação para profissionais e empresas",
+  title: "Basix Digital | IA trabalhando dentro da sua empresa",
   description:
-    "Consultoria e Mentoria em Inteligência Artificial para PMEs e profissionais. Automatize processos, aumente vendas e ganhe produtividade com IA sem complicação.",
+    "A Basix identifica oportunidades e implementa automações com inteligência artificial na operação da sua empresa, com acompanhamento próximo.",
 };
 
 export default function RootLayout({
