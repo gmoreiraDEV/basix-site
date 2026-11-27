@@ -19,9 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Basix Digital | CRM e automações para vendas",
+  title: "Basix Digital | Ideias que viram produtos digitais",
   description:
-    "Organize seus leads, propostas e follow-ups com CRM e automações da Basix. Veja quem precisa de atenção e qual é o próximo passo.",
+    "A Basix transforma ideias em produtos digitais, construindo junto com quem está por trás delas — da estratégia ao lançamento.",
 };
 
 export default function RootLayout({

@@ -4,13 +4,6 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import { Button } from "./ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
@@ -77,47 +70,46 @@ export function LeadCapture() {
 
   return (
     <section className="py-20 px-4" id="go-to-ai">
-      <div className="container mx-auto max-w-2xl">
-        <Card className="bg-white/10 border-[#F244C4]/30 backdrop-blur-sm">
-          <CardHeader className="text-center">
-            <CardTitle className="text-3xl text-white mb-4">
-              Onde seus leads ficam pelo caminho?
-            </CardTitle>
-            <CardDescription className="text-gray-300 text-lg">
-              Conte como sua equipe recebe contatos e acompanha propostas. A Basix
-              entra em contato para conversar sobre o seu processo comercial.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+      <div className="container mx-auto max-w-3xl">
+        <div className="lead-form-card">
+          <div className="mb-8 text-center">
+            <h2>Vamos conversar sobre o seu produto?</h2>
+            <p>
+              Conte um pouco da ideia, do público e do que você quer tornar possível.
+              A gente conversa com você sobre os próximos passos.
+            </p>
+          </div>
             <form
               onSubmit={handleSubmit(onSubmit)}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               <div className="space-y-2 md:col-span-2">
-                <Label htmlFor="name" className="text-white/80 font-medium">
+                <Label htmlFor="name" className="font-medium">
                   Nome *
                 </Label>
                 <Input
                   {...register("name")}
                   id="name"
-                  placeholder="Seu nome"
-                  className="bg-white/10 border-[#F244C4]/30 text-white placeholder:text-white/80"
+                  placeholder="Como podemos chamar você?"
+                  className="border-[var(--basix-line)] bg-[var(--basix-white)] text-[var(--basix-ink)] placeholder:text-[#969189]"
+                  required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-white/80 font-medium">
+                <Label htmlFor="email" className="font-medium">
                   E-mail *
                 </Label>
                 <Input
                   {...register("email")}
                   type="email"
                   id="email"
-                  placeholder="Seu e-mail"
-                  className="bg-white/10 border-[#F244C4]/30 text-white placeholder:text-white/80"
+                  placeholder="voce@empresa.com"
+                  className="border-[var(--basix-line)] bg-[var(--basix-white)] text-[var(--basix-ink)] placeholder:text-[#969189]"
+                  required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="whatsapp" className="text-white/80 font-medium">
+                <Label htmlFor="whatsapp" className="font-medium">
                   WhatsApp *
                 </Label>
                 <Input
@@ -125,34 +117,31 @@ export function LeadCapture() {
                   id="whatsapp"
                   type="tel"
                   placeholder="(11) 99999-9999"
-                  className="bg-white/10 border-[#F244C4]/30 text-white placeholder:text-white/80"
+                  className="border-[var(--basix-line)] bg-[var(--basix-white)] text-[var(--basix-ink)] placeholder:text-[#969189]"
+                  required
                 />
               </div>
               <div className="space-y-2 md:col-span-2">
-                <Label
-                  htmlFor="challenge"
-                  className="text-white/80 font-medium"
-                >
-                  Em que etapa você mais perde o acompanhamento? *
+                <Label htmlFor="challenge" className="font-medium">
+                  O que você gostaria de construir? *
                 </Label>
                 <Textarea
                   {...register("challenge")}
                   id="challenge"
-                  placeholder="Ex.: enviamos propostas, mas esquecemos de retomar a conversa."
+                  placeholder="Conte a ideia, para quem é e em que estágio ela está."
                   required
                   rows={4}
-                  className="bg-white/10 border-[#F244C4]/30 text-white placeholder:text-white/80 transition-all duration-200 focus:ring-2 focus:ring-accent resize-none"
+                  className="resize-none border-[var(--basix-line)] bg-[var(--basix-white)] text-[var(--basix-ink)] placeholder:text-[#969189] focus:ring-2 focus:ring-[var(--basix-orange)]"
                 />
               </div>
               <Button
                 type="submit"
-                className="w-full bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold py-3 rounded-full md:col-span-2"
+                className="w-full md:col-span-2"
               >
-                Quero organizar meus leads
+                Quero conversar sobre a ideia
               </Button>
             </form>
-          </CardContent>
-        </Card>
+        </div>
       </div>
     </section>
   );
