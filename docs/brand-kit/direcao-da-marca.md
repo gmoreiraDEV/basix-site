@@ -69,7 +69,7 @@ Usar o laranja em pontos de ação e detalhes funcionais. Evitar gradientes, bri
 
 **Projetos que podem aparecer agora**
 
-- Clarilary: único projeto citado como estando em produção; pode ser apresentado como produto em produção.
+- Clari e Lari Show: projeto apresentado como case de entretenimento infantil, sem indicação de status de produção.
 - Carreirama e Rebeca Lima: ainda não concluídos; não entram como cases nesta versão.
 
 ## Prioridade narrativa para o site

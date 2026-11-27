@@ -32,7 +32,9 @@ export function ScrollReveal({ children, className = "", delay = 0 }: ScrollReve
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" },
+      // A low threshold also reveals tall desktop cards that may never fit
+      // 12% of their area inside the viewport at once.
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
 
     observer.observe(element);

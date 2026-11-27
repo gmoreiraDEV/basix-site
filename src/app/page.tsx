@@ -73,7 +73,7 @@ export default function BasixDigitalLanding() {
           <nav aria-label="Navegação principal" className="site-nav">
             <a href="#processo">Como trabalhamos</a>
             <a href="#possibilidades">O que criamos</a>
-            <a href="#projeto">Projeto em produção</a>
+            <a href="#projeto">Projeto em destaque</a>
           </nav>
           <a className="button button-small button-dark" href="#go-to-ai">
             Vamos conversar <ArrowUpRight size={15} />
@@ -100,10 +100,6 @@ export default function BasixDigitalLanding() {
                 Conheça o processo <ArrowDown size={15} />
               </a>
             </div>
-            <div className="hero-proofline">
-              <span className="proof-mark" />
-              <p>Uma equipe parceira para pensar, construir e evoluir.</p>
-            </div>
           </div>
 
           <div className="journey-visual" aria-label="Jornada de construção de um produto digital">
@@ -123,7 +119,7 @@ export default function BasixDigitalLanding() {
             </div>
             <div className="journey-footer">
               <span>Projeto</span>
-              <span>Em construção <span className="status-dot" /></span>
+              <span>Estratégia → produto</span>
             </div>
             <div className="journey-stamp">BASIX<br />DIGITAL</div>
           </div>
@@ -192,17 +188,13 @@ export default function BasixDigitalLanding() {
         <div className="content-wrap">
           <ScrollReveal className="section-heading-row project-heading">
             <div>
-              <p className="eyebrow"><span /> Em produção</p>
-              <h2>Um produto real.<br />Feito para um público real.</h2>
+              <p className="eyebrow"><span /> Projeto em destaque</p>
+              <h2>Uma ideia transformada.<br />Uma experiência para famílias.</h2>
             </div>
-            <p className="section-intro">
-              O Clarilary é uma plataforma de streaming criada pela Basix com seu parceiro Paulo.
-              Um projeto que mostra como uma ideia de conteúdo pode ganhar um espaço próprio.
-            </p>
           </ScrollReveal>
 
-          <ScrollReveal className="clarilary-card">
-            <div className="clarilary-art" aria-hidden="true">
+          <ScrollReveal className="clari-lari-card">
+            <div className="clari-lari-art" aria-hidden="true">
               <div className="player-frame">
                 <div className="player-topbar"><span className="player-dot" /><span /><span /></div>
                 <div className="player-scene">
@@ -216,15 +208,15 @@ export default function BasixDigitalLanding() {
               </div>
               <span className="art-caption">PLATAFORMA DE STREAMING <span>01 / 01</span></span>
             </div>
-            <div className="clarilary-copy">
-              <div className="case-label"><span className="status-dot" /> Produto em produção</div>
-              <h3>Clarilary</h3>
+            <div className="clari-lari-copy">
+              <div className="case-label">Clari e Lari Show</div>
+              <h3>Clari e Lari</h3>
               <p>
-                Uma plataforma de streaming independente, pensada para dar forma a uma experiência
-                de conteúdo própria.
+                Série animada cristã para crianças e toda a família, com histórias que ensinam amor,
+                bondade, fé e valores cristãos de forma divertida.
               </p>
               <div className="case-divider" />
-              <div className="case-meta"><span>Produto digital</span><span>Streaming</span><span>Em produção</span></div>
+              <div className="case-meta"><span>Conteúdo infantil</span><span>Entretenimento cristão</span></div>
             </div>
           </ScrollReveal>
           <p className="project-note">Outros projetos entram aqui quando estiverem prontos para serem apresentados.</p>
