@@ -15,7 +15,11 @@ export function ScrollReveal({ children, className = "", delay = 0 }: ScrollReve
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      !element ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
       setVisible(true);
       return;
     }
