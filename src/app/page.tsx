@@ -73,7 +73,7 @@ export default function BasixDigitalLanding() {
           <nav aria-label="Navegação principal" className="site-nav">
             <a href="#processo">Como trabalhamos</a>
             <a href="#possibilidades">O que criamos</a>
-            <a href="#projeto">Projeto em destaque</a>
+            <a href="#projeto">Cases</a>
           </nav>
           <a className="button button-small button-dark" href="#go-to-ai">
             Vamos conversar <ArrowUpRight size={15} />
