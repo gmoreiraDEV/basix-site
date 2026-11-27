@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import BasixLogoFull from "@/components/basix-logo-full";
+import { JourneyAnimation } from "@/components/journey-animation";
 import { LeadCapture } from "@/components/lead-capture";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
@@ -102,27 +103,7 @@ export default function BasixDigitalLanding() {
             </div>
           </div>
 
-          <div className="journey-visual" aria-label="Jornada de construção de um produto digital">
-            <div className="journey-topline">
-              <span>Da ideia ao produto</span>
-              <span className="journey-index">B / 01—04</span>
-            </div>
-            <div className="journey-rail" aria-hidden="true"><span /></div>
-            <div className="journey-stages">
-              {processSteps.map(({ number, title, icon: Icon }, index) => (
-                <div className={`journey-stage journey-stage-${index + 1}`} key={number}>
-                  <span className="journey-node"><Icon size={17} strokeWidth={1.7} /></span>
-                  <span className="journey-stage-number">{number}</span>
-                  <span className="journey-stage-name">{title}</span>
-                </div>
-              ))}
-            </div>
-            <div className="journey-footer">
-              <span>Projeto</span>
-              <span>Estratégia → produto</span>
-            </div>
-            <div className="journey-stamp">BASIX<br />DIGITAL</div>
-          </div>
+          <JourneyAnimation />
         </div>
         <a className="hero-scroll" href="#processo" aria-label="Continue para conhecer o processo">
           <span>Role para conhecer o processo</span><ArrowDown size={15} />
