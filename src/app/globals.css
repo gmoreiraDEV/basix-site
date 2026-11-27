@@ -288,6 +288,16 @@ html {
   font-family: inherit;
 }
 
+.eyebrow,
+.journey-index,
+.journey-stage-number,
+.journey-footer,
+.art-caption,
+.case-meta,
+.footer-copy {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 .content-wrap,
 .site-header-inner,
 .hero-grid {
@@ -356,10 +366,10 @@ html {
 .hero-section {
   position: relative;
   display: flex;
-  min-height: min(820px, 100svh);
+  min-height: min(780px, 100svh);
   flex-direction: column;
   justify-content: center;
-  padding: 9.5rem 0 6rem;
+  padding: 8.25rem 0 5rem;
   overflow: hidden;
 }
 .hero-section::after {

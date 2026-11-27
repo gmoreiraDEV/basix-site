@@ -34,7 +34,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/png" href="/assets/img/bx.png" />
       </head>
-      <body className={`${geist.className} ${geistMono.className}`}>
+      <body className={`${geist.className} ${geistMono.variable}`}>
         <PageViewTracker />
         {children}
         <GoogleAnalytics gaId="G-N5LQ4YPZ13" />
