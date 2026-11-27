@@ -475,7 +475,7 @@ html {
 .journey-active[data-phase="label"] .journey-active-title,
 .journey-active[data-phase="settle"] .journey-active-title { animation: journey-label-reveal 560ms cubic-bezier(.2, .85, .2, 1) 180ms both; }
 .journey-active[data-stage="1"][data-phase="icon"] .journey-icon-frame { animation: burst-frame 1050ms cubic-bezier(.2, .85, .2, 1) both; }
-.journey-active[data-stage="1"][data-phase="icon"] .journey-spark-icon { animation: burst-spin 1100ms cubic-bezier(.2, .85, .2, 1) both; }
+.journey-active[data-stage="1"][data-phase="icon"] .journey-explosion-icon { animation: burst-spin 1100ms cubic-bezier(.2, .85, .2, 1) both; }
 .journey-active[data-stage="2"][data-phase="icon"] .journey-icon-frame { animation: stack-frame 900ms cubic-bezier(.2, .85, .2, 1) both; }
 .journey-active[data-stage="2"][data-phase="icon"] .journey-stack-icon path { stroke-dasharray: 64; stroke-dashoffset: 64; animation: stack-stroke 420ms cubic-bezier(.2, .85, .2, 1) forwards; }
 .journey-active[data-stage="2"][data-phase="icon"] .journey-stack-icon path:nth-child(2) { animation-delay: 170ms; }

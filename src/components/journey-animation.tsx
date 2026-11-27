@@ -1,10 +1,19 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowUpRight, Code2, Layers3, Rocket, Sparkles } from "lucide-react";
+import { ArrowUpRight, Code2, Layers3, Rocket } from "lucide-react";
+
+function ExplosionIcon({ size = 64, strokeWidth = 1.7 }: { size?: number; strokeWidth?: number }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinejoin="round">
+      <path d="M32 4 38 21 55 12 45 27 62 32 45 37 55 52 38 43 32 60 26 43 9 52 19 37 2 32 19 27 9 12 26 21 32 4Z" />
+      <circle cx="32" cy="32" r="5" />
+    </svg>
+  );
+}
 
 const stages = [
-  { title: "Entender a oportunidade", Icon: Sparkles },
+  { title: "Entender a oportunidade", Icon: ExplosionIcon },
   { title: "Desenhar o produto", Icon: Layers3 },
   { title: "Construir junto", Icon: Code2 },
   { title: "Lançar e evoluir", Icon: ArrowUpRight },
@@ -88,7 +97,7 @@ export function JourneyAnimation() {
         {step > 0 && (phase === "icon" || phase === "label" || phase === "settle") && (
           <div className="journey-active" data-stage={step} data-phase={phase} key={step}>
             <span className="journey-icon-frame">
-              {step === 1 && <Sparkles className="journey-spark-icon" size={64} strokeWidth={1.4} />}
+              {step === 1 && <span className="journey-explosion-icon"><ExplosionIcon size={68} strokeWidth={1.5} /></span>}
               {step === 2 && <Layers3 className="journey-stack-icon" size={64} strokeWidth={1.4} />}
               {step === 3 && <Code2 className="journey-code-icon" size={64} strokeWidth={1.4} />}
               {step === 3 && <span className="journey-code-cut" />}
