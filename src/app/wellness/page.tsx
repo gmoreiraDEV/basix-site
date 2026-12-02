@@ -28,11 +28,11 @@ function TeamIcon({ level }: { level: number }) {
   if (level === 0) return <UserRound size={38} strokeWidth={1.5} aria-hidden="true" />;
   if (level === 1) return <UsersRound size={38} strokeWidth={1.5} aria-hidden="true" />;
   return (
-    <svg width="58" height="42" viewBox="0 0 58 42" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="58" height="42" viewBox="0 0 58 42" fill="none" stroke="currentColor" strokeWidth="2.375" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="26" cy="12" r="5" /><path d="M16 34v-5a10 10 0 0 1 20 0v5" />
       <circle cx="10" cy="15" r="4" /><path d="M2 34v-5a8 8 0 0 1 11-7" />
       <circle cx="42" cy="15" r="4" /><path d="M39 22a8 8 0 0 1 11 7v5" />
-      {level === 3 && <path d="M50 5h7M53.5 1.5v7" strokeWidth="2" />}
+      {level === 3 && <path d="M49 6h7M52.5 2.5v7" />}
     </svg>
   );
 }
