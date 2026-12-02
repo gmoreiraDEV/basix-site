@@ -108,12 +108,52 @@ export default function WellnessPage() {
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--basix-muted)]">Escolha os desafios que quer resolver, combine as soluções e converse com a Basix apenas quando estiver pronto. Tecnologia pensada para a rotina do seu negócio.</p>
           <a href="#solucoes" className="button button-orange mt-8">Começar a montar minha solução <ArrowRight size={18} /></a>
           <p className="mt-4 text-sm text-[var(--basix-muted)]">Sem compromisso. Sem precisar falar com um vendedor para explorar.</p>
+          <a href="#founders-club" className="mt-6 inline-flex max-w-full items-center gap-2 text-sm font-semibold text-[var(--basix-orange-dark)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+            <Sparkles size={18} className="shrink-0" aria-hidden="true" />
+            <span>Founders Club — condições para as primeiras 50 empresas</span>
+            <ArrowUpRight size={15} className="shrink-0" aria-hidden="true" />
+          </a>
         </div>
         <div className="rounded-sm bg-[var(--basix-ink)] p-7 text-[var(--basix-paper)] sm:p-10">
           <div className="flex items-center justify-between border-b border-white/15 pb-5"><HeartPulse className="text-[var(--basix-orange)]" size={32}/><span className="font-mono text-xs tracking-widest text-white/60">SUA OPERAÇÃO / 01</span></div>
           <h2 className="mt-8 text-3xl font-medium tracking-tight">Você escolhe o caminho.</h2>
           {["Identifique o que precisa melhorar", "Combine soluções para sua rotina", "Valide a proposta com um especialista"].map((label, index) => <div key={label} className="flex items-center gap-4 border-b border-white/15 py-5"><span className="font-mono text-sm text-[var(--basix-orange)]">0{index + 1}</span><span>{label}</span></div>)}
           <p className="mt-6 text-sm leading-relaxed text-white/65">Autonomia para explorar. Pessoas de verdade para ajudar a decidir.</p>
+        </div>
+      </section>
+      <section id="founders-club" aria-labelledby="founders-title" className="scroll-mt-6 border-t border-[var(--basix-line)] bg-[var(--basix-paper)] py-14 sm:py-20">
+        <div className="content-wrap">
+          <div className="grid gap-8 rounded-sm bg-[var(--basix-ink)] p-6 text-[var(--basix-paper)] sm:p-10 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-14">
+            <div>
+              <div className="flex items-center gap-2 text-[var(--basix-orange)]">
+                <Sparkles size={18} aria-hidden="true" />
+                <span className="font-mono text-xs font-semibold uppercase tracking-widest">Basix Wellness / Founders Club</span>
+              </div>
+              <h2 id="founders-title" className="mt-6 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Seja uma das primeiras empresas a construir o futuro do wellness com a Basix.</h2>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-white/75">Estamos construindo uma plataforma modular para negócios de saúde e bem-estar. Quem chega no início participa da evolução do produto e conta com condições especiais de lançamento.</p>
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-white/15 py-5">
+                <span className="text-5xl font-semibold tracking-tighter text-[var(--basix-orange)]">50</span>
+                <span className="max-w-[190px] text-sm leading-snug text-white/80">empresas no programa de fundadores</span>
+              </div>
+              <a href="#solucoes" className="button button-orange mt-7">Quero participar <ArrowRight size={18} /></a>
+              <p className="mt-3 text-sm text-white/70">Monte sua solução sem compromisso. A participação é validada na reunião.</p>
+            </div>
+            <div className="grid gap-0">
+              {[
+                { title: "Proteção do preço contratado", detail: "Mantenha o preço dos módulos contratados por 24 meses, conforme as condições do contrato." },
+                { title: "Vantagem na assinatura anual", detail: "Na contratação anual antecipada, pague o equivalente a 10 mensalidades." },
+                { title: "Implantação em condições especiais", detail: "Condições de entrada definidas de acordo com seu escopo." },
+                { title: "Acesso antecipado a novidades", detail: "Conheça funcionalidades elegíveis conforme forem disponibilizadas." },
+                { title: "Participe da evolução", detail: "Compartilhe feedback e ajude a orientar as prioridades da plataforma." },
+              ].map(({ title, detail }) => (
+                <div key={title} className="flex items-start gap-3 border-b border-white/15 py-5 first:pt-0">
+                  <Check size={20} className="mt-0.5 shrink-0 text-[var(--basix-orange)]" aria-hidden="true" />
+                  <div><h3 className="text-base font-semibold">{title}</h3><p className="mt-1 text-sm leading-relaxed text-white/70">{detail}</p></div>
+                </div>
+              ))}
+              <p className="mt-5 text-xs leading-relaxed text-white/65">Programa limitado às primeiras 50 empresas contratantes. Funcionalidades, limites de uso, disponibilidade e valores finais serão detalhados na proposta. Módulos futuros podem ter cobrança adicional.</p>
+            </div>
+          </div>
         </div>
       </section>
       <section id="solucoes" className="border-y border-[var(--basix-line)] bg-[var(--basix-white)] py-16 sm:py-24">
