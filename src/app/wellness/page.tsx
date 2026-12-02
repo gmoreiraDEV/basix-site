@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, HeartPulse, Layers3, MessageCircle, Plus, ShoppingBag, Users, Wallet, ChartNoAxesCombined } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, HeartPulse, Layers3, MessageCircle, Plus, ShoppingBag, Users, Wallet, ChartNoAxesCombined, Sparkles, Stethoscope, Apple, Dumbbell, Flower2, Building2, UserRound, UsersRound } from "lucide-react";
 import BasixLogoFull from "@/components/basix-logo-full";
 
 const modules = [
@@ -14,8 +14,28 @@ const modules = [
   { id: "gestao", title: "Conecte sua operação", category: "Gestão", description: "Desenhe uma solução integrada ao fluxo real de trabalho da sua empresa.", benefits: ["Integrações", "Painel operacional", "Fluxos personalizados"], icon: Layers3 },
 ] as const;
 
-const types = ["Clínica de estética", "Clínica médica ou de emagrecimento", "Nutrição", "Academia ou estúdio", "Spa ou bem-estar", "Outro negócio"];
+const types = [
+  { label: "Clínica de estética", icon: Sparkles },
+  { label: "Clínica médica ou de emagrecimento", icon: Stethoscope },
+  { label: "Nutrição", icon: Apple },
+  { label: "Academia ou estúdio", icon: Dumbbell },
+  { label: "Spa ou bem-estar", icon: Flower2 },
+  { label: "Outro negócio", icon: Building2 },
+];
 const sizes = ["Só eu", "2 a 5 pessoas", "6 a 15 pessoas", "16 ou mais"];
+
+function TeamIcon({ level }: { level: number }) {
+  if (level === 0) return <UserRound size={38} strokeWidth={1.5} aria-hidden="true" />;
+  if (level === 1) return <UsersRound size={38} strokeWidth={1.5} aria-hidden="true" />;
+  return (
+    <svg width="58" height="42" viewBox="0 0 58 42" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="26" cy="12" r="5" /><path d="M16 34v-5a10 10 0 0 1 20 0v5" />
+      <circle cx="10" cy="15" r="4" /><path d="M2 34v-5a8 8 0 0 1 11-7" />
+      <circle cx="42" cy="15" r="4" /><path d="M39 22a8 8 0 0 1 11 7v5" />
+      {level === 3 && <path d="M50 5h7M53.5 1.5v7" strokeWidth="2" />}
+    </svg>
+  );
+}
 const faq = [
   ["Preciso escolher todas as soluções?", "Não. Comece pelos desafios prioritários. Na conversa final, validamos as combinações e dependências necessárias."],
   ["Já utilizo outro sistema. Preciso trocar?", "Não necessariamente. Avaliamos as integrações disponíveis e a viabilidade de manter suas ferramentas atuais."],
@@ -27,6 +47,7 @@ const faq = [
 export default function WellnessPage() {
   const [type, setType] = useState("");
   const [size, setSize] = useState("");
+  const sizeIndex = Math.max(0, sizes.indexOf(size));
   const [selected, setSelected] = useState<string[]>([]);
   const [step, setStep] = useState<"catalog" | "contact">("catalog");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -100,9 +121,38 @@ export default function WellnessPage() {
           <p className="eyebrow"><span /> Seu negócio, suas escolhas</p>
           <h2 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight md:text-5xl">O que você gostaria de resolver hoje?</h2>
           <p className="mt-4 text-[var(--basix-muted)]">Escolha seu perfil e adicione as soluções que fazem sentido para você.</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-2 text-sm font-semibold">Tipo de negócio<select value={type} onChange={e => setType(e.target.value)} className="rounded-md border border-[var(--basix-line)] bg-[var(--basix-paper)] p-3 font-normal"><option value="">Selecione</option>{types.map(t => <option key={t}>{t}</option>)}</select></label>
-            <label className="grid gap-2 text-sm font-semibold">Tamanho da equipe<select value={size} onChange={e => setSize(e.target.value)} className="rounded-md border border-[var(--basix-line)] bg-[var(--basix-paper)] p-3 font-normal"><option value="">Selecione</option>{sizes.map(s => <option key={s}>{s}</option>)}</select></label>
+          <div className="mt-8 grid gap-8">
+            <fieldset className="min-w-0">
+              <legend className="mb-4 text-sm font-semibold">Tipo de negócio</legend>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                {types.map(({ label, icon: Icon }) => (
+                  <label key={label} className="relative cursor-pointer">
+                    <input type="radio" name="wellness-business-type" value={label} checked={type === label} onChange={() => setType(label)} className="peer sr-only" />
+                    <span className="flex min-h-[116px] flex-col items-center justify-center gap-3 rounded-sm border border-[var(--basix-line)] bg-[var(--basix-paper)] px-3 py-4 text-center transition-colors hover:border-[var(--basix-ink)] peer-checked:border-[var(--basix-orange-dark)] peer-checked:bg-[#fff1e7] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--basix-orange-dark)]">
+                      <Icon size={30} strokeWidth={1.6} className="text-[var(--basix-orange-dark)]" aria-hidden="true" />
+                      <span className="text-xs font-semibold leading-snug sm:text-sm">{label}</span>
+                    </span>
+                    {type === label && <Check size={15} aria-hidden="true" className="absolute right-2 top-2 text-[var(--basix-orange-dark)]" />}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="min-w-0 rounded-sm border border-[var(--basix-line)] bg-[var(--basix-paper)] p-4 sm:p-6">
+              <legend className="px-2 text-sm font-semibold">Tamanho da equipe</legend>
+              <p className="mb-5 text-sm text-[var(--basix-muted)]">Deslize ou toque na faixa que representa sua equipe.</p>
+              <div className="grid grid-cols-4 gap-1 sm:gap-3">
+                {sizes.map((label, index) => (
+                  <button key={label} type="button" aria-pressed={size === label} onClick={() => setSize(label)} className={"flex min-w-0 flex-col items-center justify-center gap-2 rounded-sm border p-2 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-4 " + (size === label ? "border-[var(--basix-orange-dark)] bg-[#fff1e7] text-[var(--basix-orange-dark)]" : "border-transparent text-[var(--basix-muted)] hover:border-[var(--basix-line)]")}>
+                    <span className="flex h-11 items-center justify-center"><TeamIcon level={index} /></span>
+                    <span className="text-[11px] font-semibold leading-snug sm:text-sm">{label}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="mx-[12.5%] mt-3">
+                <input type="range" min={0} max={3} step={1} value={sizeIndex} onChange={e => setSize(sizes[Number(e.target.value)])} onPointerUp={() => { if (!size) setSize(sizes[sizeIndex]); }} onKeyUp={e => { if (!size && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", " "].includes(e.key)) setSize(sizes[sizeIndex]); }} aria-label="Tamanho da equipe" aria-valuetext={size || "Não selecionado; posição inicial: Só eu"} className="block h-7 w-full cursor-pointer accent-[var(--basix-orange-dark)]" />
+              </div>
+              <p aria-live="polite" className="mt-3 text-center text-sm font-medium">{size || "Selecione o tamanho da equipe"}</p>
+            </fieldset>
           </div>
           <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_320px]">
             <div className="grid gap-4 sm:grid-cols-2">
