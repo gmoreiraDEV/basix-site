@@ -107,7 +107,6 @@ export default function WellnessPage() {
           <h1 className="mt-6 text-[clamp(2.8rem,6vw,5.6rem)] font-semibold leading-[.98] tracking-[-.075em]">Mais tempo para cuidar. <span className="text-[var(--basix-orange-dark)]">Menos trabalho operacional.</span></h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--basix-muted)]">Escolha os desafios que quer resolver, combine as soluções e converse com a Basix apenas quando estiver pronto. Tecnologia pensada para a rotina do seu negócio.</p>
           <a href="#solucoes" className="button button-orange mt-8">Começar a montar minha solução <ArrowRight size={18} /></a>
-          <p className="mt-4 text-sm text-[var(--basix-muted)]">Sem compromisso. Sem precisar falar com um vendedor para explorar.</p>
           <a href="#founders-club" className="mt-6 inline-flex max-w-full items-center gap-2 text-sm font-semibold text-[var(--basix-orange-dark)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
             <Sparkles size={18} className="shrink-0" aria-hidden="true" />
             <span>Founders Club — condições para as primeiras 50 empresas</span>
