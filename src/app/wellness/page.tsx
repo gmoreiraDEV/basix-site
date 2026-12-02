@@ -159,8 +159,8 @@ export default function WellnessPage() {
               {modules.map(({ id, title, category, description, benefits, icon: Icon }) => {
                 const active = selected.includes(id);
                 return <article key={id} className={"flex flex-col rounded-sm border p-6 transition-colors " + (active ? "border-[var(--basix-orange-dark)] bg-[var(--basix-paper)]" : "border-[var(--basix-line)]")}>
-                  <div className="flex items-center justify-between"><Icon size={25} className="text-[var(--basix-orange-dark)]" /><span className="font-mono text-[10px] uppercase tracking-wider text-[var(--basix-muted)]">{category}</span></div>
-                  <h3 className="mt-5 text-xl font-semibold tracking-tight">{title}</h3>
+                  <div className="flex items-center gap-3"><Icon size={27} strokeWidth={1.75} className="shrink-0 text-[var(--basix-orange-dark)]" aria-hidden="true" /><h3 className="text-2xl font-semibold tracking-tight">{category}</h3></div>
+                  <p className="mt-5 text-base font-semibold leading-snug text-[var(--basix-ink)]">{title}</p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--basix-muted)]">{description}</p>
                   <details className="mt-4 text-sm"><summary className="cursor-pointer font-medium">O que podemos incluir</summary><ul className="mt-3 space-y-2">{benefits.map(b => <li key={b} className="flex gap-2"><Check className="mt-0.5 shrink-0 text-[var(--basix-orange-dark)]" size={15}/>{b}</li>)}</ul></details>
                   <button type="button" aria-pressed={active} onClick={() => { toggle(id); setStep("catalog"); }} className={"mt-5 flex w-full items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 " + (active ? "border-[var(--basix-ink)] bg-[var(--basix-ink)] text-white" : "border-[var(--basix-line)] hover:border-[var(--basix-ink)]")}>{active ? <Check size={17}/> : <Plus size={17}/>} {active ? "Adicionado — remover" : "Adicionar à solução"}</button>
