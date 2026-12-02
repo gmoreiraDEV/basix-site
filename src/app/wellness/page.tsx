@@ -188,7 +188,7 @@ export default function WellnessPage() {
               {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
               <button type="submit" disabled={status === "sending"} className="button button-dark disabled:opacity-60 sm:col-span-2">{status === "sending" ? "Enviando..." : "Solicitar reunião de validação"} <ArrowRight size={16}/></button>
             </form>}
-            <a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline" href={whatsappLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Prefiro conversar pelo WhatsApp</a>
+            {status === "error" && <a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline" href={whatsappLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Preciso de ajuda com o envio</a>}
           </section>}
         </div>
       </section>
