@@ -36,6 +36,20 @@ function TeamIcon({ level }: { level: number }) {
     </svg>
   );
 }
+// Configure the iframe src from Google Calendar's inline booking page.
+function getBookingUrl(): string | null {
+  const value = process.env.NEXT_PUBLIC_WELLNESS_BOOKING_URL;
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.hostname !== "calendar.google.com" || !url.pathname.startsWith("/calendar/appointments/schedules/")) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+const bookingUrl = getBookingUrl();
+
 const faq = [
   ["Preciso escolher todas as soluções?", "Não. Comece pelos desafios prioritários. Na conversa final, validamos as combinações e dependências necessárias."],
   ["Já utilizo outro sistema. Preciso trocar?", "Não necessariamente. Avaliamos as integrações disponíveis e a viabilidade de manter suas ferramentas atuais."],
@@ -52,6 +66,7 @@ export default function WellnessPage() {
   const [step, setStep] = useState<"catalog" | "contact">("catalog");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
   const chosen = modules.filter((m) => selected.includes(m.id));
 
   function toggle(id: string) {
@@ -80,7 +95,9 @@ export default function WellnessPage() {
       });
       const result = await response.json();
       if (response.ok && result.status === "success") {
+        setContactEmail(email);
         setStatus("success");
+        requestAnimationFrame(() => document.getElementById("wellness-booking")?.scrollIntoView({ behavior: "smooth", block: "start" }));
       } else {
         setStatus("error");
         setError(result.status === "duplicate" ? "Este e-mail já está registrado. Entre em contato pelo WhatsApp para revisar sua solução." : "Não conseguimos confirmar o envio. Tente novamente ou fale com a Basix pelo WhatsApp.");
@@ -181,12 +198,26 @@ export default function WellnessPage() {
           </div>
           {step === "contact" && <section id="validacao" className="mt-12 rounded-sm border border-[var(--basix-line)] bg-[var(--basix-paper)] p-6 sm:p-10">
             <p className="eyebrow"><span /> Último passo</p><h2 className="mt-4 text-3xl font-semibold tracking-tight">Vamos validar sua solução juntos?</h2>
-            <p className="mt-3 text-[var(--basix-muted)]">A equipe Basix recebe suas escolhas e entra em contato para alinhar escopo, investimento e próximos passos. Não é uma contratação nem um agendamento confirmado.</p>
-            {status === "success" ? <div role="status" className="mt-6 border-l-4 border-[var(--basix-orange)] p-4"><strong>Solicitação recebida!</strong><p className="mt-2">A equipe Basix entrará em contato.</p></div> : <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
+            <p className="mt-3 text-[var(--basix-muted)]">{bookingUrl ? "Informe seus dados para salvar sua solução e acessar os horários disponíveis. A reunião servirá para alinhar escopo, investimento e próximos passos." : "A equipe Basix recebe suas escolhas e entra em contato para alinhar escopo, investimento e próximos passos. Não é uma contratação nem um agendamento confirmado."}</p>
+            {status === "success" ? <div id="wellness-booking" className="mt-8 scroll-mt-6">
+              <div role="status" className="border-l-4 border-[var(--basix-orange)] p-4">
+                <strong>Seus dados e sua solução foram recebidos!</strong>
+                <p className="mt-2 text-sm text-[var(--basix-muted)]">{bookingUrl ? "Agora escolha o melhor horário para conversar com a Basix." : "A equipe Basix entrará em contato para combinar um horário."}</p>
+              </div>
+              {bookingUrl && <div className="mt-6">
+                <p className="eyebrow"><span /> Agendamento</p>
+                <h3 className="mt-3 flex items-center gap-3 text-2xl font-semibold tracking-tight"><CalendarDays size={25} className="shrink-0 text-[var(--basix-orange-dark)]" aria-hidden="true" /> Escolha seu horário</h3>
+                <p className="mt-3 text-sm text-[var(--basix-muted)]">Use o mesmo e-mail informado ({contactEmail}) para associarmos a reunião à sua solução. O horário só estará reservado após a confirmação do Google Agenda.</p>
+                <div className="mt-5 overflow-hidden rounded-sm border border-[var(--basix-line)] bg-white">
+                  <iframe src={bookingUrl} title="Agendar sessão de validação com a Basix" className="block h-[780px] w-full border-0 sm:h-[680px]" referrerPolicy="strict-origin-when-cross-origin" loading="lazy" />
+                </div>
+                <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline">Não conseguiu abrir o calendário? Agende em outra aba <ArrowUpRight size={15} /></a>
+              </div>}
+            </div> : <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
               {([{ key: "name", label: "Seu nome", kind: "text", auto: "name" }, { key: "company", label: "Nome da empresa", kind: "text", auto: "organization" }, { key: "email", label: "E-mail", kind: "email", auto: "email" }, { key: "whatsapp", label: "WhatsApp", kind: "tel", auto: "tel" }]).map(field => <label key={field.key} className="grid gap-2 text-sm font-medium">{field.label}<input name={field.key} type={field.kind} autoComplete={field.auto} required maxLength={180} className="rounded-md border border-[var(--basix-line)] bg-[var(--basix-white)] p-3"/></label>)}
               <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required className="mt-1 accent-[var(--basix-orange-dark)]"/><span>Concordo com a <Link href="/policy" className="underline">política de privacidade</Link> e autorizo o contato sobre esta solicitação. Não informe dados de pacientes.</span></label>
               {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
-              <button type="submit" disabled={status === "sending"} className="button button-dark disabled:opacity-60 sm:col-span-2">{status === "sending" ? "Enviando..." : "Solicitar reunião de validação"} <ArrowRight size={16}/></button>
+              <button type="submit" disabled={status === "sending"} className="button button-dark disabled:opacity-60 sm:col-span-2">{status === "sending" ? "Enviando..." : (bookingUrl ? "Continuar para agendamento" : "Solicitar reunião de validação")} <ArrowRight size={16}/></button>
             </form>}
             {status === "error" && <a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline" href={whatsappLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Preciso de ajuda com o envio</a>}
           </section>}
