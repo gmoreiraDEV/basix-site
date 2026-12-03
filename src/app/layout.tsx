@@ -19,9 +19,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://basix-site-production.up.railway.app"),
   title: "Basix Digital | Ideias que viram produtos digitais",
   description:
     "A Basix transforma ideias em produtos digitais, construindo junto com quem está por trás delas — da estratégia ao lançamento.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Basix Digital | Ideias que viram produtos digitais",
+    description: "A Basix transforma ideias em produtos digitais, construindo junto com quem está por trás delas — da estratégia ao lançamento.",
+    url: "/",
+    siteName: "Basix Digital",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
