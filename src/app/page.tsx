@@ -7,7 +7,6 @@ import {
   Code2,
   Compass,
   Layers3,
-  Play,
   Sparkles,
 } from "lucide-react";
 import BasixLogoFull from "@/components/basix-logo-full";
@@ -63,27 +62,64 @@ const capabilities = [
   },
 ];
 
+const products = [
+  {
+    number: "01",
+    name: "Basix Stream",
+    headline: "Sua audiência. Sua plataforma. Suas regras.",
+    description: "Tecnologia para plataformas próprias de streaming, distribuição de conteúdo e experiências digitais personalizadas.",
+    href: "/stream",
+    label: "Conhecer Basix Stream",
+    category: "STREAMING PLATFORM",
+  },
+  {
+    number: "02",
+    name: "Basix Wellness",
+    headline: "Mais tempo para cuidar. Menos tempo para administrar.",
+    description: "Uma plataforma que conecta gestão, automação e inteligência artificial para negócios de saúde e bem-estar.",
+    href: "/wellness",
+    label: "Conhecer Basix Wellness",
+    category: "SAÚDE E BEM-ESTAR",
+  },
+];
+
+const clientLogos = [
+  { name: "Clari e Lari", href: "https://clarielari.show", logo: "https://api.clarielari.show/api/media/media_996d7086945c4554", id: "clari-lari" },
+  { name: "Dr. Franklim Gonçalves", href: "https://drfranklimgoncalves.com.br/", logo: "/assets/img/clients/dr-frank.webp", id: "dr-frank" },
+  { name: "Cluny Gestão", href: "https://clunygestao.com.br/", logo: "/assets/img/clients/cluny.svg", id: "cluny" },
+  { name: "Casa Lima", href: "https://casalima.store", logo: "/assets/img/clients/casa-lima.png", id: "casa-lima" },
+  { name: "Carreirama", href: "https://carreirama.com", logo: "/assets/img/clients/carreirama.png", id: "carreirama" },
+  { name: "Rebeca Lima", href: "https://rebecalimanutri.com.br", logo: "/assets/img/clients/rebeca-lima.png", id: "rebeca-lima" },
+];
+
 export default function BasixDigitalLanding() {
   return (
-    <main className="basix-site min-h-screen overflow-hidden">
-      <header className="site-header">
+    <main className="basix-site min-h-screen overflow-x-clip">
+      <header className="site-header site-header-ink">
         <div className="site-header-inner">
           <a href="#inicio" aria-label="Basix Digital — início" className="brand-link">
-            <BasixLogoFull className="h-9 w-auto text-[var(--basix-ink)]" aria-hidden="true" />
+            <BasixLogoFull className="h-9 w-auto text-[var(--basix-paper)]" aria-hidden="true" />
           </a>
           <nav aria-label="Navegação principal" className="site-nav">
             <a href="#processo">Como trabalhamos</a>
             <a href="#possibilidades">O que criamos</a>
             <a href="/wellness">Wellness</a>
             <a href="#projeto">Cases</a>
+            <details className="products-menu">
+              <summary>Produtos</summary>
+              <div className="products-menu-panel">
+                <a href="/stream">Basix Stream <ArrowUpRight size={14} /></a>
+                <a href="/wellness">Basix Wellness <ArrowUpRight size={14} /></a>
+              </div>
+            </details>
           </nav>
-          <a className="button button-small button-dark" href="#go-to-ai">
+          <a className="button button-small button-header-ink" href="#go-to-ai">
             Vamos conversar <ArrowUpRight size={15} />
           </a>
         </div>
       </header>
 
-      <section id="inicio" className="hero-section">
+      <section id="inicio" className="hero-section" data-hero-theme="ink">
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span /> Estratégia, produto e engenharia</p>
@@ -140,6 +176,29 @@ export default function BasixDigitalLanding() {
         </div>
       </section>
 
+      <section id="produtos" className="products-section section-pad">
+        <div className="content-wrap">
+          <ScrollReveal className="section-heading-row products-heading">
+            <div>
+              <p className="eyebrow"><span /> Produtos Basix</p>
+              <h2>Tecnologia própria.<br />Desafios reais.</h2>
+            </div>
+            <p className="section-intro">Construímos plataformas especializadas para transformar desafios de negócio em experiências digitais inteligentes.</p>
+          </ScrollReveal>
+          <div className="product-grid">
+            {products.map((product, index) => (
+              <ScrollReveal className="product-card" delay={index * 70} key={product.number}>
+                <div className="product-card-top"><span>{product.number}</span><span>{product.category}</span></div>
+                <p className="product-name">{product.name}</p>
+                <h3>{product.headline}</h3>
+                <p className="product-description">{product.description}</p>
+                <a className="product-link" href={product.href}>{product.label}<ArrowRight size={16} /></a>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="possibilidades" className="capabilities-section section-pad">
         <div className="content-wrap capabilities-grid">
           <ScrollReveal className="capabilities-intro">
@@ -166,42 +225,41 @@ export default function BasixDigitalLanding() {
         </div>
       </section>
 
-      <section id="projeto" className="project-section section-pad">
+      <section id="projeto" className="project-section client-logos-section section-pad">
         <div className="content-wrap">
           <ScrollReveal className="section-heading-row project-heading">
             <div>
-              <p className="eyebrow"><span /> Projeto em destaque</p>
-              <h2>Uma ideia transformada.<br />Uma experiência para famílias.</h2>
+              <p className="eyebrow"><span /> Cases</p>
+              <h2>Produtos digitais<br />feitos junto com clientes.</h2>
             </div>
           </ScrollReveal>
-
-          <ScrollReveal className="clari-lari-card">
-            <div className="clari-lari-art" aria-hidden="true">
-              <div className="player-frame">
-                <div className="player-topbar"><span className="player-dot" /><span /><span /></div>
-                <div className="player-scene">
-                  <div className="scene-orbit scene-orbit-one" />
-                  <div className="scene-orbit scene-orbit-two" />
-                  <div className="scene-sun" />
-                  <div className="scene-horizon" />
-                  <span className="player-play"><Play size={16} fill="currentColor" /></span>
-                </div>
-                <div className="player-caption"><span /><span /><span /></div>
-              </div>
-              <span className="art-caption">PLATAFORMA DE STREAMING <span>01 / 01</span></span>
-            </div>
-            <div className="clari-lari-copy">
-              <div className="case-label">Clari e Lari Show</div>
-              <h3>Clari e Lari</h3>
-              <p>
-                Série animada cristã para crianças e toda a família, com histórias que ensinam amor,
-                bondade, fé e valores cristãos de forma divertida.
-              </p>
-              <div className="case-divider" />
-              <div className="case-meta"><span>Conteúdo infantil</span><span>Entretenimento cristão</span></div>
-            </div>
-          </ScrollReveal>
-          <p className="project-note">Outros projetos entram aqui quando estiverem prontos para serem apresentados.</p>
+        </div>
+        <div className="client-marquee" aria-label="Clientes Basix">
+          <div className="client-marquee-track">
+            {[...clientLogos, ...clientLogos].map((client, index) => {
+              const isClone = index >= clientLogos.length;
+              return (
+                <a
+                  className="client-marquee-item"
+                  href={client.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={isClone ? undefined : `Visitar ${client.name}`}
+                  aria-hidden={isClone ? true : undefined}
+                  tabIndex={isClone ? -1 : undefined}
+                  key={`${client.id}-${isClone ? "clone" : "original"}`}
+                >
+                  <span
+                    className={`client-logo client-logo-${client.id}`}
+                    role="img"
+                    aria-label={isClone ? undefined : client.name}
+                    aria-hidden={isClone ? true : undefined}
+                    style={{ backgroundImage: `url("${client.logo}")` }}
+                  />
+                </a>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -235,11 +293,13 @@ export default function BasixDigitalLanding() {
           </a>
           <p>Estratégia, produto e tecnologia para ideias que merecem existir.</p>
           <div className="footer-links">
+            <a href="/stream">Basix Stream</a><a href="/wellness">Basix Wellness</a>
             <a href="/policy">Privacidade</a><a href="/terms">Termos</a>
             <a href="https://www.instagram.com/basix.digital/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a>
           </div>
           <span className="footer-copy">© {new Date().getFullYear()} Basix Digital</span>
         </div>
+        <div className="footer-wordmark" aria-hidden="true">BASIX DIGITAL</div>
       </footer>
     </main>
   );
