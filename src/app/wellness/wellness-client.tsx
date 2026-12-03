@@ -1,5 +1,6 @@
 "use client";
 
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, HeartPulse, Layers3, MessageCircle, Plus, ShoppingBag, Users, Wallet, ChartNoAxesCombined, Sparkles, Stethoscope, Apple, Dumbbell, Flower2, Building2, UserRound, UsersRound } from "lucide-react";
@@ -230,13 +231,13 @@ export default function WellnessPage() {
             <p className="mt-3 text-[var(--basix-muted)]">Escolha um horário para uma apresentação ou envie suas escolhas abaixo para receber nosso contato.</p>
             {status !== "success" && <><a href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="button button-orange mt-5">Agendar apresentação <CalendarDays size={17}/></a><h3 className="mt-8 text-xl font-semibold">Prefere enviar pelo formulário?</h3><p className="mt-2 text-sm text-[var(--basix-muted)]">Receberemos suas escolhas para alinhar escopo e próximos passos. O envio não reserva um horário na agenda.</p></>}
             {status === "success" ? <div role="status" className="mt-6 border-l-4 border-[var(--basix-orange)] p-4"><strong>Solicitação recebida e salva!</strong><p className="mt-2">Agora você pode escolher um horário para conversar com a Basix sobre sua solução.</p><a className="button button-orange mt-5 inline-flex" href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer"><CalendarDays size={17} /> Agendar conversa</a></div> : <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
-              {([{ key: "name", label: "Seu nome", kind: "text", auto: "name" }, { key: "company", label: "Nome da empresa", kind: "text", auto: "organization" }, { key: "email", label: "E-mail", kind: "email", auto: "email" }, { key: "whatsapp", label: "WhatsApp", kind: "tel", auto: "tel" }]).map(field => <label key={field.key} className="grid gap-2 text-sm font-medium">{field.label}<input name={field.key} type={field.kind} autoComplete={field.auto} required maxLength={180} className="rounded-md border border-[var(--basix-line)] bg-[var(--basix-white)] p-3"/></label>)}
+              {([{ key: "name", label: "Seu nome", kind: "text", auto: "name" }, { key: "company", label: "Nome da empresa", kind: "text", auto: "organization" }, { key: "email", label: "E-mail", kind: "email", auto: "email" }, { key: "whatsapp", label: "WhatsApp", kind: "tel", auto: "tel" }]).map(field => <label key={field.key} className="grid gap-2 text-sm font-medium">{field.key === "whatsapp" ? <span className="inline-flex items-center gap-2"><WhatsAppIcon /> {field.label}</span> : field.label}<input name={field.key} type={field.kind} autoComplete={field.auto} required maxLength={180} className="rounded-md border border-[var(--basix-line)] bg-[var(--basix-white)] p-3"/></label>)}
               <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required className="mt-1 accent-[var(--basix-orange-dark)]"/><span>Concordo com a <Link href="/policy" className="underline">política de privacidade</Link> e autorizo o contato sobre esta solicitação. Não informe dados de pacientes.</span></label>
               {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
               <button type="submit" disabled={status === "sending"} className="button button-dark disabled:opacity-60 sm:col-span-2">{status === "sending" ? "Enviando..." : "Enviar minhas escolhas"} <ArrowRight size={16}/></button>
             </form>}
           </section>}
-          <p className="mt-8 text-sm text-[var(--basix-muted)]">Precisa falar por outro canal? <a className="underline underline-offset-4" href={whatsappLink} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp</a>.</p>
+          <p className="mt-8 text-sm text-[var(--basix-muted)]">Precisa falar por outro canal? <a className="underline underline-offset-4" href={whatsappLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="mr-1" /> Fale pelo WhatsApp</a>.</p>
         </div>
       </section>
       <section className="content-wrap py-16 sm:py-24">
