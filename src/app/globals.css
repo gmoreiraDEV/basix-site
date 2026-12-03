@@ -485,13 +485,13 @@ html {
   .site-header-inner { min-height: 72px; }
   .site-nav { display: none; }
   .site-header .button-small { min-height: 38px; padding: .55rem .8rem; font-size: .72rem; }
-  .hero-section { min-height: auto; padding-block: 2.75rem 2rem; }
-  .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; min-height: 0; }
+  .hero-section { min-height: auto; padding-block: 2rem 1.25rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.25rem; min-height: 0; }
   .hero-copy { align-self: auto; }
-  .hero-title { max-width: 620px; margin-top: 1.25rem; font-size: clamp(3.1rem, 12vw, 4.6rem); }
-  .hero-description { margin-top: 1.3rem; font-size: 1rem; }
+  .hero-title { max-width: 620px; margin-top: 1rem; font-size: clamp(2.75rem, 11vw, 3.75rem); }
+  .hero-description { margin-top: 1rem; font-size: 1rem; line-height: 1.55; }
   .hero-actions { align-items: flex-start; gap: 1rem; margin-top: 1.5rem; }
-  .hero-visual { width: 100%; min-height: clamp(240px, 70vw, 310px); }
+  .hero-visual { width: 100%; min-height: clamp(240px, 66vw, 300px); }
   .convergence-viewport { inset-block: 0; inset-inline: calc(-1 * var(--hero-padding-x)); mask-image: none; -webkit-mask-image: none; }
   .convergence-lines { mask-image: none; -webkit-mask-image: none; }
   .journey-stage-area { overflow: hidden; }
@@ -626,13 +626,13 @@ html {
   .site-header-inner { min-height: 72px; }
   .site-nav { display: none; }
   .site-header .button-small { min-height: 38px; padding: 0.55rem 0.8rem; font-size: 0.72rem; }
-  .hero-section { min-height: auto; padding: 3.5rem 0 2rem; }
+  .hero-section { min-height: auto; padding: 2rem 0 1.25rem; }
   .hero-section::after { display: none; }
-  .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; min-height: 0; }
-  .hero-title { max-width: 620px; margin-top: 1.25rem; font-size: clamp(3.3rem, 12vw, 5.1rem); }
-  .hero-description { margin-top: 1.3rem; font-size: 1rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.25rem; min-height: 0; }
+  .hero-title { max-width: 620px; margin-top: 1rem; font-size: clamp(2.75rem, 11vw, 3.75rem); }
+  .hero-description { margin-top: 1rem; font-size: 1rem; line-height: 1.55; }
   .hero-actions { align-items: flex-start; gap: 1rem; margin-top: 1.5rem; }
-  .journey-visual { width: 100%; min-height: clamp(240px, 76vw, 340px); }
+  .journey-visual { width: 100%; min-height: clamp(240px, 66vw, 300px); }
   .journey-stage-area { inset: 0; overflow: hidden; }
   .hero-scroll { display: none; }
   .section-heading-row,
