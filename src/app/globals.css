@@ -506,7 +506,7 @@ body { background: var(--basix-ink); }
   .site-header-inner > .site-nav { display: flex; order: 1; width: auto; flex: 0 0 auto; justify-content: flex-start; }
   .site-header-inner > .button-small { order: 2; }
   .site-nav > a { display: none; }
-  .products-menu-panel { right: 0; left: auto; }
+  .products-menu-panel { right: auto; left: 0; }
   .site-header .button-small { min-height: 38px; padding: .55rem .8rem; font-size: .72rem; }
   .hero-section { min-height: auto; padding-block: 2rem 1.25rem; }
   .hero-grid { grid-template-columns: 1fr; gap: 1.25rem; min-height: 0; }
