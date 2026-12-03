@@ -83,7 +83,7 @@ export function LeadCapture({ product }: { product?: "stream" }) {
               <h3 className="text-xl font-semibold">Mensagem recebida!</h3>
               <p className="my-4">Se quiser, escolha um horário para conhecer a proposta do Basix Stream e conversar sobre seu projeto.</p>
               <a href={PRODUCT_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="button button-orange"><CalendarDays size={17} /> Agendar apresentação</a>
-              <button type="button" className="mx-auto mt-5 flex items-center gap-2 text-sm underline" onClick={() => setSubmitted(false)}><RotateCcw size={16} aria-hidden="true" /> Enviar outra mensagem</button>
+              <button type="button" className="mx-auto mt-5 flex items-center gap-2 px-5 text-sm underline" onClick={() => setSubmitted(false)}><RotateCcw size={16} aria-hidden="true" /> Enviar outra mensagem</button>
             </div> : <form
               onSubmit={handleSubmit(onSubmit)}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
