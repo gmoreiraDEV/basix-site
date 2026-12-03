@@ -53,6 +53,7 @@ async function sendConfirmationEmail(payload: { name: string; email: string }) {
   const { error } = await resend.emails.send({
     from: notificationSender,
     to: email,
+    replyTo: notificationRecipient,
     subject: "Recebemos sua mensagem na Basix",
     html: `
       <h2>Olá, ${name}!</h2>
@@ -88,6 +89,7 @@ async function sendNotificationEmail(payload: {
   const { error } = await resend.emails.send({
     from: notificationSender,
     to: notificationRecipient,
+    replyTo: email,
     subject: "Novo formulário recebido",
     html: `
             <h2>Novo formulário enviado</h2>
