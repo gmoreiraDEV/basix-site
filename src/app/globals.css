@@ -500,6 +500,8 @@ body { background: var(--basix-ink); }
   .site-header-inner,
   .hero-grid { width: min(100% - 2.5rem, 560px); }
   .site-header-inner { min-height: 72px; gap: .75rem; }
+  .site-header-inner:has(.products-menu[open]),
+  .wellness-header-inner:has(.products-menu[open]) { padding-bottom: 6.5rem; }
   .site-nav { display: none; }
   .wellness-nav { display: flex; order: 1; width: auto; flex: 0 0 auto; }
   .wellness-nav > a { display: none; }

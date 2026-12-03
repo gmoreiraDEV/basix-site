@@ -95,7 +95,7 @@ export default function WellnessPage() {
   return (
     <main className="basix-site min-h-screen">
       <header className="border-b border-[var(--basix-line)]">
-        <div className="content-wrap flex min-h-[82px] items-center justify-between gap-4">
+        <div className="content-wrap wellness-header-inner flex min-h-[82px] items-center justify-between gap-4">
           <Link href="/" aria-label="Basix Digital — início"><BasixLogoFull className="h-8 w-auto text-[var(--basix-ink)]" aria-hidden="true" /></Link>
           <nav aria-label="Navegação principal" className="wellness-nav">
             <Link href="/#processo">Como trabalhamos</Link>
