@@ -92,9 +92,9 @@ function getParticleCount(mode: LayoutMode) {
 }
 
 function getInitialLayout(): { mode: LayoutMode; height: number; markerScale: number } {
-  const width = typeof window === "undefined" ? 1280 : window.innerWidth;
-  const mode: LayoutMode = width <= 760 ? "mobile" : width <= 1024 ? "tablet" : "desktop";
-  return { mode, height: 490, markerScale: 1 };
+  // Keep the server and first client render identical; ResizeObserver selects
+  // the real breakpoint immediately after hydration.
+  return { mode: "desktop", height: 490, markerScale: 1 };
 }
 
 function buildParticleSpecs(trackIndices: number[], count: number): ParticleSpec[] {
@@ -294,27 +294,12 @@ export function JourneyAnimation() {
   }, [curves, particleSpecs, layout.markerScale]);
 
   const gradientId = (index: number) => `convergence-${id}-trail-${index}`;
-  const maskId = `convergence-${id}-edge-mask`;
-
   return (
-    <div className="journey-visual" aria-label="Fluxos convergem e se transformam em produtos digitais">
-      <div className="journey-topline">
-        <span>Da ideia ao produto</span>
-        <span className="journey-index">B / 01-04</span>
-      </div>
-
-      <div className="journey-stage-area" ref={rootRef} aria-hidden="true">
-        <svg className="convergence-svg" viewBox={`0 0 ${VIEW_WIDTH} ${layout.height}`} preserveAspectRatio="xMidYMid meet">
+    <div className="journey-visual hero-visual" aria-label="Fluxos convergem e se transformam em produtos digitais">
+      <div className="convergence-viewport">
+        <div className="journey-stage-area" ref={rootRef} aria-hidden="true">
+          <svg className="convergence-svg" viewBox={`0 0 ${VIEW_WIDTH} ${layout.height}`} preserveAspectRatio="xMidYMid meet">
           <defs>
-            <mask id={maskId} maskContentUnits="objectBoundingBox">
-              <rect width="1" height="1" fill={`url(#convergence-${id}-edge-fade)`} />
-            </mask>
-            <linearGradient id={`convergence-${id}-edge-fade`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="black" />
-              <stop offset=".055" stopColor="white" />
-              <stop offset=".945" stopColor="white" />
-              <stop offset="1" stopColor="black" />
-            </linearGradient>
             {particleSpecs.map((particle, index) => (
               <linearGradient key={index} ref={(node) => setParticleElement(particleElements.current, index, "gradient", node)} id={gradientId(index)} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="0">
                 <stop offset="0" stopColor="var(--convergence-beam-start)" stopOpacity="0" />
@@ -323,14 +308,14 @@ export function JourneyAnimation() {
               </linearGradient>
             ))}
           </defs>
-          <g className="convergence-flow" mask={`url(#${maskId})`}>
-            {curves.map((curve) => (
-              <path key={curve.index} ref={(node) => { trackPathRefs.current[curve.index] = node; }} className="convergence-track" data-track={curve.index} data-depth={curve.depth} d={curve.d} />
-            ))}
+          <g className="convergence-lines">
+            {curves.map((curve) => <path key={curve.index} ref={(node) => { trackPathRefs.current[curve.index] = node; }} className="convergence-track" data-track={curve.index} data-depth={curve.depth} d={curve.d} />)}
             {particleSpecs.map((particle, index) => {
               const curve = curves.find((item) => item.index === particle.curveIndex);
               return <path key={`${particle.curveIndex}-${index}`} ref={(node) => setParticleElement(particleElements.current, index, "trail", node)} className="convergence-trail" data-track={particle.curveIndex} data-particle={index} d={curve?.d} pathLength="1000" strokeDasharray="58 1000" strokeDashoffset="58" stroke={`url(#${gradientId(index)})`} />;
             })}
+          </g>
+          <g className="convergence-particles">
             {particleSpecs.map((particle, index) => (
               <g key={`${particle.curveIndex}-${index}`} className="convergence-particle" data-particle={index} data-track={particle.curveIndex} ref={(node) => setParticleElement(particleElements.current, index, "group", node)}>
                 <circle className="convergence-halo" r={CONVERGENCE_CONFIG.particles.haloRadius * layout.markerScale} opacity="0" ref={(node) => setParticleElement(particleElements.current, index, "halo", node)} />
@@ -355,14 +340,9 @@ export function JourneyAnimation() {
               })}
             </g>
           </g>
-        </svg>
+          </svg>
+        </div>
       </div>
-
-      <div className="journey-footer">
-        <span>Produto digital</span>
-        <span>Estratégia → produto</span>
-      </div>
-      <div className="journey-stamp" aria-hidden="true">BASIX<br />DIGITAL</div>
     </div>
   );
 }

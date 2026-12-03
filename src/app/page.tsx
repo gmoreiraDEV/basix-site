@@ -65,24 +65,24 @@ const capabilities = [
 
 export default function BasixDigitalLanding() {
   return (
-    <main className="basix-site min-h-screen overflow-hidden">
-      <header className="site-header">
+    <main className="basix-site min-h-screen overflow-x-clip">
+      <header className="site-header site-header-ink">
         <div className="site-header-inner">
           <a href="#inicio" aria-label="Basix Digital — início" className="brand-link">
-            <BasixLogoFull className="h-9 w-auto text-[var(--basix-ink)]" aria-hidden="true" />
+            <BasixLogoFull className="h-9 w-auto text-[var(--basix-paper)]" aria-hidden="true" />
           </a>
           <nav aria-label="Navegação principal" className="site-nav">
             <a href="#processo">Como trabalhamos</a>
             <a href="#possibilidades">O que criamos</a>
             <a href="#projeto">Cases</a>
           </nav>
-          <a className="button button-small button-dark" href="#go-to-ai">
+          <a className="button button-small button-header-ink" href="#go-to-ai">
             Vamos conversar <ArrowUpRight size={15} />
           </a>
         </div>
       </header>
 
-      <section id="inicio" className="hero-section">
+      <section id="inicio" className="hero-section" data-hero-theme="ink">
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span /> Estratégia, produto e engenharia</p>
