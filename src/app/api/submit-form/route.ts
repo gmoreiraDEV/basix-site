@@ -166,15 +166,25 @@ export async function POST(req: NextRequest) {
         ]
       );
 
-      await sendConfirmationEmail({ name, email });
+      // The lead is committed before any email is attempted. Email delivery is
+      // best-effort so a Resend outage cannot make a saved submission look lost.
+      const emailResults = await Promise.allSettled([
+        sendConfirmationEmail({ name, email }),
+        sendNotificationEmail({
+          name,
+          email,
+          whatsapp,
+          company,
+          revenue,
+          message,
+        }),
+      ]);
 
-      await sendNotificationEmail({
-        name,
-        email,
-        whatsapp,
-        company,
-        revenue,
-        message,
+      emailResults.forEach((result, index) => {
+        if (result.status === "rejected") {
+          const recipient = index === 0 ? "lead confirmation" : "internal notification";
+          console.error(`[⚠️] Failed to send ${recipient}; lead remains saved.`, result.reason);
+        }
       });
 
       return NextResponse.json({ status: "success" });
