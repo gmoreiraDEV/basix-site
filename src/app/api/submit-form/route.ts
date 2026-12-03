@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Pool } from "pg";
 import { Resend } from "resend";
+import { WELLNESS_BOOKING_URL } from "@/lib/wellness-booking";
 
 const connectionString = process.env.POSTGRES_URL || process.env.DATABASE_URL;
 
@@ -41,14 +42,17 @@ const notificationSender =
   "Basix Digital <no-reply@basixdigital.com.br>";
 const basixWhatsappNumber = "+55 11 99135-9596";
 
-async function sendConfirmationEmail(payload: { name: string; email: string }) {
+async function sendConfirmationEmail(payload: { name: string; email: string; source?: string }) {
   if (!resend) {
     throw new Error(
       "Resend API key ausente. O lead não receberá confirmação por e-mail."
     );
   }
 
-  const { name, email } = payload;
+  const { name, email, source } = payload;
+  const wellnessBookingCta = source === "wellness"
+    ? `<p>Quer conversar com a Basix? <a href="${WELLNESS_BOOKING_URL}">Escolha um horário para a conversa sobre o Wellness</a>.</p>`
+    : "";
 
   const { error } = await resend.emails.send({
     from: notificationSender,
@@ -58,6 +62,7 @@ async function sendConfirmationEmail(payload: { name: string; email: string }) {
     html: `
       <h2>Olá, ${name}!</h2>
       <p>Recebemos o seu formulário e nossa equipe entrará em contato em breve.</p>
+      ${wellnessBookingCta}
       <p>Se a sua urgência for grande, fale diretamente conosco no WhatsApp: <strong>${basixWhatsappNumber}</strong>.</p>
       <p><a href="https://wa.me/5511991359596">Iniciar conversa no WhatsApp</a></p>
       <p>Obrigado pelo interesse em conversar com a Basix!</p>
@@ -171,7 +176,7 @@ export async function POST(req: NextRequest) {
       // The lead is committed before any email is attempted. Email delivery is
       // best-effort so a Resend outage cannot make a saved submission look lost.
       const emailResults = await Promise.allSettled([
-        sendConfirmationEmail({ name, email }),
+        sendConfirmationEmail({ name, email, source }),
         sendNotificationEmail({
           name,
           email,

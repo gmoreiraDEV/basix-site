@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, HeartPulse, Layers3, MessageCircle, Plus, ShoppingBag, Users, Wallet, ChartNoAxesCombined, Sparkles, Stethoscope, Apple, Dumbbell, Flower2, Building2, UserRound, UsersRound } from "lucide-react";
 import BasixLogoFull from "@/components/basix-logo-full";
+import { WELLNESS_BOOKING_URL } from "@/lib/wellness-booking";
 
 const modules = [
   { id: "atendimento", title: "Atenda sem perder oportunidades", category: "Atendimento", description: "Organize conversas e responda dúvidas administrativas com mais agilidade.", benefits: ["Centralização de conversas", "Triagem administrativa", "Encaminhamento para a equipe"], icon: MessageCircle },
@@ -225,7 +226,7 @@ export default function WellnessPage() {
           {step === "contact" && <section id="validacao" className="mt-12 rounded-sm border border-[var(--basix-line)] bg-[var(--basix-paper)] p-6 sm:p-10">
             <p className="eyebrow"><span /> Último passo</p><h2 className="mt-4 text-3xl font-semibold tracking-tight">Vamos validar sua solução juntos?</h2>
             <p className="mt-3 text-[var(--basix-muted)]">A equipe Basix recebe suas escolhas e entra em contato para alinhar escopo, investimento e próximos passos. Não é uma contratação nem um agendamento confirmado.</p>
-            {status === "success" ? <div role="status" className="mt-6 border-l-4 border-[var(--basix-orange)] p-4"><strong>Solicitação recebida!</strong><p className="mt-2">A equipe Basix entrará em contato.</p></div> : <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
+            {status === "success" ? <div role="status" className="mt-6 border-l-4 border-[var(--basix-orange)] p-4"><strong>Solicitação recebida e salva!</strong><p className="mt-2">Agora você pode escolher um horário para conversar com a Basix sobre sua solução.</p><a className="button button-orange mt-5 inline-flex" href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer"><CalendarDays size={17} /> Agendar conversa</a></div> : <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
               {([{ key: "name", label: "Seu nome", kind: "text", auto: "name" }, { key: "company", label: "Nome da empresa", kind: "text", auto: "organization" }, { key: "email", label: "E-mail", kind: "email", auto: "email" }, { key: "whatsapp", label: "WhatsApp", kind: "tel", auto: "tel" }]).map(field => <label key={field.key} className="grid gap-2 text-sm font-medium">{field.label}<input name={field.key} type={field.kind} autoComplete={field.auto} required maxLength={180} className="rounded-md border border-[var(--basix-line)] bg-[var(--basix-white)] p-3"/></label>)}
               <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required className="mt-1 accent-[var(--basix-orange-dark)]"/><span>Concordo com a <Link href="/policy" className="underline">política de privacidade</Link> e autorizo o contato sobre esta solicitação. Não informe dados de pacientes.</span></label>
               {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
