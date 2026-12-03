@@ -273,6 +273,16 @@
   --basix-line: #d9d6d0;
   --basix-orange: #f2762e;
   --basix-orange-dark: #d95c1d;
+  --convergence-background: var(--basix-ink);
+  --convergence-track: var(--basix-paper);
+  --convergence-track-active: var(--basix-orange);
+  --convergence-beam-start: var(--basix-orange);
+  --convergence-beam-end: var(--basix-paper);
+  --convergence-particle: var(--basix-orange);
+  --convergence-glow: var(--basix-orange);
+  --convergence-icon: var(--basix-paper);
+  --convergence-icon-surface: var(--basix-ink-soft);
+  --convergence-core: var(--basix-orange);
   --basix-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --basix-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -721,4 +731,26 @@ html {
   .scroll-reveal,
   .scroll-reveal[data-armed]:not([data-visible]) { opacity: 1; transform: none; transition: none; }
   .button { transition: none; }
+}
+
+/* Basix Convergence: the hero animation uses only the existing brand palette. */
+.journey-visual { background-color: var(--convergence-background); }
+.journey-stage-area { inset: 20% 0 17%; overflow: hidden; }
+.convergence-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; }
+.convergence-flow { pointer-events: none; }
+.convergence-track { fill: none; stroke: var(--convergence-track); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.convergence-track[data-depth="foreground"] { stroke-opacity: .29; }
+.convergence-track[data-depth="midground"] { stroke-opacity: .17; }
+.convergence-track[data-depth="background"] { stroke-opacity: .1; }
+.convergence-trail { fill: none; stroke-width: 1.35; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.convergence-particle { color: var(--convergence-icon); }
+.convergence-dot, .convergence-static-dot { fill: var(--convergence-particle); }
+.convergence-halo { fill: var(--convergence-glow); }
+.convergence-icon-surface { fill: var(--convergence-icon-surface); stroke: var(--convergence-track-active); stroke-width: 1; stroke-opacity: .35; }
+.convergence-icon-mark { fill: none; color: var(--convergence-icon); stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.convergence-static { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .convergence-particle, .convergence-trail { display: none; }
+  .convergence-static { display: block; }
 }
