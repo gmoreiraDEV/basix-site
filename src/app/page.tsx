@@ -103,6 +103,7 @@ export default function BasixDigitalLanding() {
           <nav aria-label="Navegação principal" className="site-nav">
             <a href="#processo">Como trabalhamos</a>
             <a href="#possibilidades">O que criamos</a>
+            <a href="/wellness">Wellness</a>
             <a href="#projeto">Cases</a>
             <details className="products-menu">
               <summary>Produtos</summary>
