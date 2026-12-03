@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { Button } from "./ui/button";
 
 export function CTAContent() {
@@ -18,7 +18,7 @@ export function CTAContent() {
                             className="bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-8 py-4 rounded-full text-lg"
                         >
                             Conversar sobre meu comercial
-                            <MessageCircle className="ml-2 h-5 w-5" />
+                            <WhatsAppIcon className="ml-2 h-5 w-5" />
                         </Button>
                     </a>
                 </div>

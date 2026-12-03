@@ -1,5 +1,6 @@
 "use client";
 
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -128,7 +129,7 @@ export function InterestForm() {
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
                                         <Label htmlFor="whatsapp" className="text-neutral-700 font-medium">
-                                            WhatsApp *
+                                            <WhatsAppIcon /> WhatsApp *
                                         </Label>
                                         <Input
                                             id="whatsapp"

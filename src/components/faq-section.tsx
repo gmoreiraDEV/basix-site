@@ -1,5 +1,6 @@
 "use client";
 
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import {
     Accordion,
     AccordionContent,
@@ -78,7 +79,7 @@ export function FAQSection() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center px-6 py-3 bg-accent hover:bg-accent/80 text-white font-semibold rounded-lg transition-colors duration-200"
                             >
-                                Falar no WhatsApp
+                                <WhatsAppIcon className="mr-2" /> Falar no WhatsApp
                             </a>
                             <a
                                 href="mailto:dev@basixdigital.com.br"

@@ -1,7 +1,8 @@
 "use client";
 
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import Link from "next/link";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useEffect } from "react";
 
 import BasixLogoFull from "@/components/basix-logo-full";
@@ -87,7 +88,7 @@ export default function ObrigadoPage() {
               Voltar para a Basix <ArrowRight size={17} />
             </Link>
             <a href="https://wa.me/5511991359596" target="_blank" rel="noreferrer" className="button thank-you-whatsapp">
-              <MessageCircle size={17} /> Falar pelo WhatsApp
+              <WhatsAppIcon size={17} /> Falar pelo WhatsApp
             </a>
           </div>
         </div>
