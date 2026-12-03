@@ -1,18 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { useEffect } from "react";
-import crypto from "crypto";
 
 import BasixLogoFull from "@/components/basix-logo-full";
-import Footer from "@/components/footer";
-import { Button } from "@/components/ui/button";
+
+const confettiPieces = [
+  ["8%", "0ms", "-24deg", "orange"],
+  ["16%", "90ms", "38deg", "paper"],
+  ["25%", "180ms", "-52deg", "line"],
+  ["34%", "40ms", "18deg", "orange"],
+  ["43%", "220ms", "62deg", "paper"],
+  ["53%", "120ms", "-35deg", "line"],
+  ["63%", "260ms", "44deg", "orange"],
+  ["73%", "70ms", "-62deg", "paper"],
+  ["83%", "190ms", "28deg", "orange"],
+  ["92%", "30ms", "-18deg", "line"],
+  ["12%", "300ms", "55deg", "line"],
+  ["29%", "340ms", "-40deg", "paper"],
+  ["48%", "310ms", "24deg", "orange"],
+  ["68%", "380ms", "-48deg", "line"],
+  ["88%", "330ms", "36deg", "paper"],
+] as const;
 
 export default function ObrigadoPage() {
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.gtag !== "function")
-      return;
+    if (typeof window.gtag !== "function") return;
 
     const key = "basix_lead_conversion_fired";
     if (sessionStorage.getItem(key) === "1") return;
@@ -22,7 +36,7 @@ export default function ObrigadoPage() {
       method: "form",
       value: 1,
       currency: "BRL",
-      event_id: crypto.randomUUID?.() ?? String(Date.now()),
+      event_id: window.crypto?.randomUUID?.() ?? String(Date.now()),
     });
 
     window.gtag("event", "ads_conversion_Enviar_formul_rio_de_le_1", {
@@ -32,103 +46,69 @@ export default function ObrigadoPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#020540] via-[#060126] to-[#150259] text-white flex flex-col">
-      <header className="fixed top-0 w-full z-50 bg-[#020540]/90 backdrop-blur-sm border-b border-[#F244C4]/20">
-        <div className="container mx-auto px-4 py-4 flex flex-col md:flex-row gap-4 md:gap-0 justify-between items-center">
-          <Link
-            href="/"
-            className="text-white"
-            aria-label="Voltar para a página inicial"
-          >
-            <BasixLogoFull className="w-auto h-10 md:h-16" />
+    <main className="thank-you-page">
+      <header className="thank-you-header">
+        <div className="thank-you-header-inner">
+          <Link href="/" aria-label="Basix Digital — início">
+            <BasixLogoFull className="h-9 w-auto text-[var(--basix-paper)]" aria-hidden="true" />
           </Link>
-          <Link href="/#go-to-ai">
-            <Button className="bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105">
-              Organizar meus leads
-            </Button>
+          <Link href="/#processo" className="button button-small button-header-ink">
+            Como trabalhamos <ArrowRight size={15} />
           </Link>
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-4 pt-32 pb-16">
-        <div className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-[#F244C4]/30 bg-white/10 backdrop-blur-md p-10 text-center shadow-xl">
-          <div className="absolute -top-10 -left-10 h-40 w-40 bg-[#F244C4]/10 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-16 -right-8 h-44 w-44 bg-[#EF1BF2]/10 rounded-full blur-3xl"></div>
+      <section className="thank-you-content" aria-labelledby="thank-you-title">
+        <div className="thank-you-confetti" aria-hidden="true">
+          {confettiPieces.map(([left, delay, rotation, tone], index) => (
+            <span
+              key={`${left}-${index}`}
+              className={`thank-you-confetti-piece is-${tone}`}
+              style={{ left, animationDelay: delay, rotate: rotation }}
+            />
+          ))}
+        </div>
 
-          <div className="relative z-10 flex flex-col items-center gap-6">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F244C4]/20 text-[#F244C4]">
-              <CheckCircle2 className="h-10 w-10" />
-            </div>
+        <div className="thank-you-card">
+          <div className="thank-you-check" aria-hidden="true"><Check size={28} strokeWidth={2.4} /></div>
+          <p className="eyebrow"><span /> Mensagem recebida</p>
+          <h1 id="thank-you-title">Toda boa ideia começa com uma conversa.</h1>
+          <p className="thank-you-description">
+            Obrigado por compartilhar seu projeto com a Basix. Seus dados foram recebidos; nossa equipe vai analisar as informações e entrar em contato pelo canal que você indicou.
+          </p>
 
-            <div className="space-y-4">
-              <p className="text-sm uppercase tracking-[0.2em] text-[#F244C4]">
-                Contato recebido
-              </p>
-              <h1 className="text-3xl md:text-4xl font-bold leading-tight">
-                Vamos conversar sobre seu processo comercial
-              </h1>
-              <p className="text-lg text-gray-200 max-w-3xl mx-auto">
-                Recebemos seus dados e o que você contou sobre o acompanhamento
-                dos seus leads. A equipe Basix vai entrar em contato para entender
-                como sua operação funciona hoje.
-              </p>
-            </div>
+          <div className="thank-you-next-step">
+            <span className="thank-you-step-index">PRÓXIMO PASSO</span>
+            <p>Vamos entender o contexto, explorar possibilidades e desenhar juntos o caminho para tirar sua ideia do papel.</p>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full text-left">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="text-xl font-semibold mb-2 text-white">
-                  O que acontece agora?
-                </h3>
-                <p className="text-gray-200 text-base">
-                  Vamos conversar sobre como sua equipe recebe contatos, prepara
-                  propostas e acompanha cada oportunidade.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="text-xl font-semibold mb-2 text-white">
-                  Quer falar agora?
-                </h3>
-                <p className="text-gray-200 text-base">
-                  Se preferir, conte seu caso direto pelo WhatsApp.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="text-xl font-semibold mb-2 text-white">
-                  Veja como a Basix organiza o comercial
-                </h3>
-                <p className="text-gray-200 text-base">
-                  Conheça o CRM, as automações de follow-up e os painéis da Basix.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center w-full">
-              <Link href="/">
-                <Button className="w-full sm:w-auto bg-[#F244C4] hover:bg-[#EF1BF2] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
-                  Conhecer a Basix
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-              <a
-                href="https://wa.me/5511991359596"
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button
-                  variant="outline"
-                  className="w-full sm:w-auto border-[#F244C4]/60 text-white bg-white/5 hover:bg-white/10"
-                >
-                  Falar pelo WhatsApp
-                  <MessageCircle className="ml-2 h-5 w-5" />
-                </Button>
-              </a>
-            </div>
+          <div className="thank-you-actions">
+            <Link href="/" className="button button-orange">
+              Voltar para a Basix <ArrowRight size={17} />
+            </Link>
+            <a href="https://wa.me/5511991359596" target="_blank" rel="noreferrer" className="button thank-you-whatsapp">
+              <MessageCircle size={17} /> Falar pelo WhatsApp
+            </a>
           </div>
         </div>
-      </main>
+      </section>
 
-      <Footer />
-    </div>
+      <footer className="site-footer thank-you-footer">
+        <div className="content-wrap footer-inner">
+          <Link href="/" aria-label="Basix Digital — início">
+            <BasixLogoFull className="h-8 w-auto text-[var(--basix-paper)]" aria-hidden="true" />
+          </Link>
+          <p>Estratégia, produto e tecnologia para ideias que merecem existir.</p>
+          <div className="footer-links">
+            <Link href="/stream">Basix Stream</Link>
+            <Link href="/wellness">Basix Wellness</Link>
+            <Link href="/policy">Privacidade</Link>
+            <Link href="/terms">Termos</Link>
+          </div>
+          <span className="footer-copy">© {new Date().getFullYear()} Basix Digital</span>
+        </div>
+        <div className="footer-wordmark" aria-hidden="true">BASIX DIGITAL</div>
+      </footer>
+    </main>
   );
 }
