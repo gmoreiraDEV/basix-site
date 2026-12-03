@@ -1,6 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { CalendarDays } from "lucide-react";
+import { BASIX_WHATSAPP_URL, PRODUCT_BOOKING_URL } from "@/lib/contact-links";
 import { useForm } from "react-hook-form";
 
 import { Button } from "./ui/button";
@@ -9,9 +12,10 @@ import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 import { toast } from "sonner";
 
-export function LeadCapture() {
+export function LeadCapture({ product }: { product?: "stream" }) {
   const router = useRouter();
-  const { register, handleSubmit, reset } = useForm<{
+  const [submitted, setSubmitted] = useState(false);
+  const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<{
     name: string;
     email: string;
     whatsapp: string;
@@ -34,7 +38,7 @@ export function LeadCapture() {
       email,
       message: challenge,
       whatsapp,
-      source: "lead-capture",
+      source: product ?? "lead-capture",
     };
 
     try {
@@ -48,13 +52,11 @@ export function LeadCapture() {
 
       const data = await response.json();
 
-      if (data.status === "success") {
+      if (response.ok && data.status === "success") {
         toast.success("Contato enviado. A equipe Basix vai falar com você.");
-        router.push("/obrigado");
-      } else if (data.status === "duplicate") {
-        toast.info(
-          data.message ?? "Este e-mail já está cadastrado."
-        );
+        reset();
+        if (product) setSubmitted(true);
+        else router.push("/obrigado");
       } else {
         toast.error(
           "Não foi possível enviar agora. Tente novamente em alguns minutos."
@@ -63,8 +65,6 @@ export function LeadCapture() {
     } catch (err) {
       console.error(err);
       toast.error("Não foi possível enviar agora. Tente novamente em alguns minutos.");
-    } finally {
-      reset();
     }
   };
 
@@ -73,13 +73,17 @@ export function LeadCapture() {
       <div className="container mx-auto max-w-3xl">
         <div className="lead-form-card">
           <div className="mb-8 text-center">
-            <h2>Vamos conversar sobre o seu produto?</h2>
+            <h2>Prefere enviar uma mensagem?</h2>
             <p>
-              Conte um pouco da ideia, do público e do que você quer tornar possível.
-              A gente conversa com você sobre os próximos passos.
+              {product ? "Conte sobre seu conteúdo e o público que quer alcançar com o Basix Stream. Nossa equipe retorna para conversar sobre as possibilidades." : "Se preferir ao WhatsApp, conte sua ideia pelo formulário. Nossa equipe retorna para conversar sobre os próximos passos."}
             </p>
           </div>
-            <form
+            {submitted ? <div role="status" className="text-center">
+              <h3 className="text-xl font-semibold">Mensagem recebida!</h3>
+              <p className="my-4">Se quiser, escolha um horário para conhecer a proposta do Basix Stream e conversar sobre seu projeto.</p>
+              <a href={PRODUCT_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="button button-orange"><CalendarDays size={17} /> Agendar apresentação</a>
+              <button type="button" className="mx-auto mt-5 block text-sm underline" onClick={() => setSubmitted(false)}>Enviar outra mensagem</button>
+            </div> : <form
               onSubmit={handleSubmit(onSubmit)}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
@@ -136,11 +140,13 @@ export function LeadCapture() {
               </div>
               <Button
                 type="submit"
+                disabled={isSubmitting}
                 className="w-full md:col-span-2"
               >
-                Quero conversar sobre a ideia
+                {isSubmitting ? "Enviando..." : "Enviar mensagem"}
               </Button>
-            </form>
+            </form>}
+            {product && <p className="mt-6 text-center text-sm text-[var(--basix-muted)]">Precisa falar por outro canal? <a className="underline underline-offset-4" href={BASIX_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp</a>.</p>}
         </div>
       </div>
     </section>

@@ -9,6 +9,7 @@ import {
   Layers3,
   Sparkles,
 } from "lucide-react";
+import { BASIX_WHATSAPP_URL } from "@/lib/contact-links";
 import BasixLogoFull from "@/components/basix-logo-full";
 import { JourneyAnimation } from "@/components/journey-animation";
 import { LeadCapture } from "@/components/lead-capture";
@@ -113,8 +114,8 @@ export default function BasixDigitalLanding() {
               </div>
             </details>
           </nav>
-          <a className="button button-small button-header-ink" href="#go-to-ai">
-            Vamos conversar <ArrowUpRight size={15} />
+          <a className="button button-small button-header-ink" href={BASIX_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            Falar pelo WhatsApp <ArrowUpRight size={15} />
           </a>
         </div>
       </header>
@@ -131,11 +132,11 @@ export default function BasixDigitalLanding() {
               estratégia e tecnologia pensadas para o projeto.
             </p>
             <div className="hero-actions">
-              <a className="button button-orange" href="#go-to-ai">
-                Vamos desenhar seu produto <ArrowRight size={17} />
+              <a className="button button-orange" href={BASIX_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                Vamos conversar pelo WhatsApp <ArrowRight size={17} />
               </a>
-              <a className="text-link" href="#processo">
-                Conheça o processo <ArrowDown size={15} />
+              <a className="text-link" href="#go-to-ai">
+                Prefiro enviar uma mensagem <ArrowRight size={15} />
               </a>
             </div>
           </div>
@@ -208,7 +209,7 @@ export default function BasixDigitalLanding() {
               Cada produto começa pelas pessoas que vai atender e pelo que precisa tornar possível.
               A tecnologia vem para dar forma a essa visão.
             </p>
-            <a className="button button-outline-light" href="#go-to-ai">Conte sua ideia <ArrowRight size={16} /></a>
+            <a className="button button-outline-light" href={BASIX_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Conte sua ideia pelo WhatsApp <ArrowRight size={16} /></a>
           </ScrollReveal>
 
           <div className="capability-list">
@@ -280,7 +281,7 @@ export default function BasixDigitalLanding() {
             <p className="eyebrow"><span /> Próximo passo</p>
             <h2>Tem uma ideia na cabeça?<br /><span>Vamos dar forma a ela.</span></h2>
           </div>
-          <a className="button button-orange" href="#go-to-ai">Começar uma conversa <ArrowRight size={17} /></a>
+          <div className="flex flex-col items-start gap-4"><a className="button button-orange" href={BASIX_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp <ArrowRight size={17} /></a><a className="text-sm font-semibold underline underline-offset-4" href="#go-to-ai">Prefiro preencher o formulário</a></div>
         </ScrollReveal>
       </section>
 

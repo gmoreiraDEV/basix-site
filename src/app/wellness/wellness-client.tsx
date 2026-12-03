@@ -84,7 +84,7 @@ export default function WellnessPage() {
         setStatus("success");
       } else {
         setStatus("error");
-        setError(result.status === "duplicate" ? "Este e-mail já está registrado. Entre em contato pelo WhatsApp para revisar sua solução." : "Não conseguimos confirmar o envio. Tente novamente ou fale com a Basix pelo WhatsApp.");
+        setError("Não conseguimos confirmar o envio. Tente novamente ou fale com a Basix pelo WhatsApp.");
       }
     } catch {
       setStatus("error");
@@ -103,15 +103,15 @@ export default function WellnessPage() {
             <Link href="/stream">Basix Stream</Link>
             <details className="products-menu"><summary>Produtos</summary><div className="products-menu-panel"><Link href="/stream">Basix Stream <ArrowUpRight size={14} /></Link><Link href="/wellness">Basix Wellness <ArrowUpRight size={14} /></Link></div></details>
           </nav>
-          <a className="button button-small button-dark" href="#solucoes">Monte sua solução <ArrowUpRight size={15} /></a>
+          <a className="button button-small button-dark" href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer">Agendar apresentação <CalendarDays size={15} /></a>
         </div>
       </header>
       <section className="content-wrap grid gap-12 py-20 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:py-28">
         <div>
           <p className="eyebrow"><span /> Tecnologia para saúde e bem-estar</p>
           <h1 className="mt-6 text-[clamp(2.8rem,6vw,5.6rem)] font-semibold leading-[.98] tracking-[-.075em]">Mais tempo para cuidar. <span className="text-[var(--basix-orange-dark)]">Menos trabalho operacional.</span></h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--basix-muted)]">Escolha os desafios que quer resolver, combine as soluções e converse com a Basix apenas quando estiver pronto. Tecnologia pensada para a rotina do seu negócio.</p>
-          <a href="#solucoes" className="button button-orange mt-8">Começar a montar minha solução <ArrowRight size={18} /></a>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--basix-muted)]">Agende uma apresentação para conhecer o Basix Wellness e conversar sobre a rotina do seu negócio. Se preferir, explore as soluções e envie suas necessidades pelo formulário.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-5"><a href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="button button-orange">Agendar apresentação <CalendarDays size={18} /></a><a href="#solucoes" className="text-sm font-semibold underline underline-offset-4">Montar solução e enviar formulário</a></div>
           <a href="#founders-club" className="mt-6 inline-flex max-w-full items-center gap-2 text-sm font-semibold text-[var(--basix-orange-dark)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
             <Sparkles size={18} className="shrink-0" aria-hidden="true" />
             <span>Founders Club — condições para as primeiras 50 empresas</span>
@@ -139,8 +139,8 @@ export default function WellnessPage() {
                 <span className="text-5xl font-semibold tracking-tighter text-[var(--basix-orange)]">50</span>
                 <span className="max-w-[190px] text-sm leading-snug text-white/80">empresas no programa de fundadores</span>
               </div>
-              <a href="#solucoes" className="button button-orange mt-7">Quero participar <ArrowRight size={18} /></a>
-              <p className="mt-3 text-sm text-white/70">Monte sua solução sem compromisso. A participação é validada na reunião.</p>
+              <a href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="button button-orange mt-7">Agendar conversa sobre o programa <CalendarDays size={18} /></a>
+              <p className="mt-3 text-sm text-white/70">Escolha um horário para conhecer o programa. A participação é validada na reunião.</p>
             </div>
             <div className="grid gap-0">
               {[
@@ -219,21 +219,24 @@ export default function WellnessPage() {
               <p className="mt-5 font-mono text-xs uppercase text-white/60">Investimento</p>
               <p className="mt-2 text-xl font-medium">A validar</p>
               <p className="mt-2 text-sm leading-relaxed text-white/65">Implantação e mensalidade serão calculadas após validar o escopo e as integrações.</p>
-              <button type="button" disabled={!type || !size || !chosen.length} onClick={goToContact} className="button button-orange mt-6 w-full disabled:cursor-not-allowed disabled:opacity-50">Validar minha solução <ArrowRight size={16}/></button>
+              <a href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="button button-orange mt-6 w-full">Agendar apresentação <CalendarDays size={16}/></a>
+              <p className="mt-3 text-xs text-white/65">Você pode agendar mesmo sem escolher as soluções.</p>
+              <button type="button" disabled={!type || !size || !chosen.length} onClick={goToContact} className="button button-outline-light mt-4 w-full disabled:cursor-not-allowed disabled:opacity-50">Enviar escolhas pelo formulário <ArrowRight size={16}/></button>
               {(!type || !size || !chosen.length) && <p className="mt-3 text-xs text-white/65">Selecione o perfil e pelo menos uma solução.</p>}
             </aside>
           </div>
           {step === "contact" && <section id="validacao" className="mt-12 rounded-sm border border-[var(--basix-line)] bg-[var(--basix-paper)] p-6 sm:p-10">
-            <p className="eyebrow"><span /> Último passo</p><h2 className="mt-4 text-3xl font-semibold tracking-tight">Vamos validar sua solução juntos?</h2>
-            <p className="mt-3 text-[var(--basix-muted)]">A equipe Basix recebe suas escolhas e entra em contato para alinhar escopo, investimento e próximos passos. Não é uma contratação nem um agendamento confirmado.</p>
+            <p className="eyebrow"><span /> Vamos conversar</p><h2 className="mt-4 text-3xl font-semibold tracking-tight">Conheça o Wellness com a Basix.</h2>
+            <p className="mt-3 text-[var(--basix-muted)]">Escolha um horário para uma apresentação ou envie suas escolhas abaixo para receber nosso contato.</p>
+            {status !== "success" && <><a href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="button button-orange mt-5">Agendar apresentação <CalendarDays size={17}/></a><h3 className="mt-8 text-xl font-semibold">Prefere enviar pelo formulário?</h3><p className="mt-2 text-sm text-[var(--basix-muted)]">Receberemos suas escolhas para alinhar escopo e próximos passos. O envio não reserva um horário na agenda.</p></>}
             {status === "success" ? <div role="status" className="mt-6 border-l-4 border-[var(--basix-orange)] p-4"><strong>Solicitação recebida e salva!</strong><p className="mt-2">Agora você pode escolher um horário para conversar com a Basix sobre sua solução.</p><a className="button button-orange mt-5 inline-flex" href={WELLNESS_BOOKING_URL} target="_blank" rel="noopener noreferrer"><CalendarDays size={17} /> Agendar conversa</a></div> : <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
               {([{ key: "name", label: "Seu nome", kind: "text", auto: "name" }, { key: "company", label: "Nome da empresa", kind: "text", auto: "organization" }, { key: "email", label: "E-mail", kind: "email", auto: "email" }, { key: "whatsapp", label: "WhatsApp", kind: "tel", auto: "tel" }]).map(field => <label key={field.key} className="grid gap-2 text-sm font-medium">{field.label}<input name={field.key} type={field.kind} autoComplete={field.auto} required maxLength={180} className="rounded-md border border-[var(--basix-line)] bg-[var(--basix-white)] p-3"/></label>)}
               <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" required className="mt-1 accent-[var(--basix-orange-dark)]"/><span>Concordo com a <Link href="/policy" className="underline">política de privacidade</Link> e autorizo o contato sobre esta solicitação. Não informe dados de pacientes.</span></label>
               {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
-              <button type="submit" disabled={status === "sending"} className="button button-dark disabled:opacity-60 sm:col-span-2">{status === "sending" ? "Enviando..." : "Solicitar reunião de validação"} <ArrowRight size={16}/></button>
+              <button type="submit" disabled={status === "sending"} className="button button-dark disabled:opacity-60 sm:col-span-2">{status === "sending" ? "Enviando..." : "Enviar minhas escolhas"} <ArrowRight size={16}/></button>
             </form>}
-            <a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold underline" href={whatsappLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Prefiro conversar pelo WhatsApp</a>
           </section>}
+          <p className="mt-8 text-sm text-[var(--basix-muted)]">Precisa falar por outro canal? <a className="underline underline-offset-4" href={whatsappLink} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp</a>.</p>
         </div>
       </section>
       <section className="content-wrap py-16 sm:py-24">

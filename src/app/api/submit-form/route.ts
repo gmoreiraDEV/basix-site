@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Pool } from "pg";
 import { Resend } from "resend";
-import { WELLNESS_BOOKING_URL } from "@/lib/wellness-booking";
+import { PRODUCT_BOOKING_URL } from "@/lib/contact-links";
 
 const connectionString = process.env.POSTGRES_URL || process.env.DATABASE_URL;
 
@@ -50,8 +50,8 @@ async function sendConfirmationEmail(payload: { name: string; email: string; sou
   }
 
   const { name, email, source } = payload;
-  const wellnessBookingCta = source === "wellness"
-    ? `<p>Quer conversar com a Basix? <a href="${WELLNESS_BOOKING_URL}">Escolha um horário para a conversa sobre o Wellness</a>.</p>`
+  const productBookingCta = source === "wellness" || source === "stream"
+    ? `<p>Quer conhecer o Basix ${source === "wellness" ? "Wellness" : "Stream"}? <a href="${PRODUCT_BOOKING_URL}">Escolha um horário para uma apresentação</a>.</p>`
     : "";
 
   const { error } = await resend.emails.send({
@@ -62,7 +62,7 @@ async function sendConfirmationEmail(payload: { name: string; email: string; sou
     html: `
       <h2>Olá, ${name}!</h2>
       <p>Recebemos o seu formulário e nossa equipe entrará em contato em breve.</p>
-      ${wellnessBookingCta}
+      ${productBookingCta}
       <p>Se a sua urgência for grande, fale diretamente conosco no WhatsApp: <strong>${basixWhatsappNumber}</strong>.</p>
       <p><a href="https://wa.me/5511991359596">Iniciar conversa no WhatsApp</a></p>
       <p>Obrigado pelo interesse em conversar com a Basix!</p>
@@ -144,21 +144,6 @@ export async function POST(req: NextRequest) {
     const client = await pool.connect();
 
     try {
-      const existing = await client.query(
-        "SELECT id FROM leads WHERE email = $1 LIMIT 1",
-        [email]
-      );
-
-      if (existing.rows.length > 0) {
-        return NextResponse.json(
-          {
-            status: "duplicate",
-            message: "Este e-mail já foi registrado. Obrigado pelo interesse!",
-          },
-          { status: 400 }
-        );
-      }
-
       await client.query(
         `INSERT INTO leads (name, email, whatsapp, company, revenue, message, source)
          VALUES ($1, $2, $3, $4, $5, $6, $7)`,

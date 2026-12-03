@@ -1,1 +1,1 @@
-export const WELLNESS_BOOKING_URL = "https://calendar.app.google/adiq5XjzMw9ayDdH8";
+export { PRODUCT_BOOKING_URL as WELLNESS_BOOKING_URL } from "./contact-links";
