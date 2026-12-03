@@ -500,6 +500,7 @@ body { background: var(--basix-ink); }
   .site-header-inner,
   .hero-grid { width: min(100% - 2.5rem, 560px); }
   .site-header-inner { min-height: 72px; gap: .75rem; }
+  .wellness-header-inner { min-height: 72px; gap: .75rem; }
   .site-header-inner:has(.products-menu[open]),
   .wellness-header-inner:has(.products-menu[open]) { padding-bottom: 6.5rem; }
   .site-nav { display: none; }
@@ -507,6 +508,7 @@ body { background: var(--basix-ink); }
   .wellness-nav > a { display: none; }
   .site-header-inner > .site-nav { display: flex; order: 1; width: auto; flex: 0 0 auto; justify-content: flex-start; }
   .site-header-inner > .button-small { order: 2; }
+  .wellness-header-inner > .button-small { order: 2; }
   .site-nav > a { display: none; }
   .products-menu-panel { right: auto; left: 0; }
   .site-header .button-small { min-height: 38px; padding: .55rem .8rem; font-size: .72rem; }
