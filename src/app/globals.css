@@ -614,10 +614,16 @@ body { background: var(--basix-ink); }
 .product-link svg { color: var(--basix-orange-dark); transition: transform 160ms ease; }
 .product-link:hover svg { transform: translateX(4px); }
 .client-marquee { position: relative; overflow: hidden; margin-top: 3rem; -webkit-mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
-.client-marquee-track { display: flex; width: max-content; animation: client-marquee 30s linear infinite; }
-.client-marquee-item { display: grid; width: clamp(240px,30vw,420px); height: 150px; flex: 0 0 auto; place-items: center; padding: 1.5rem 3rem; }
-.client-marquee-item img { display: block; width: min(100%,240px); max-height: 100%; object-fit: contain; }
-.client-logo { display: block; width: min(100%,240px); height: 100%; background: center / contain no-repeat url("https://api.clarielari.show/api/media/media_996d7086945c4554"); }
+.client-marquee-track { display: flex; width: max-content; animation: client-marquee 42s linear infinite; }
+.client-marquee-item { display: grid; width: clamp(240px,26vw,360px); height: 150px; flex: 0 0 auto; place-items: center; padding: 1.5rem 3rem; text-decoration: none; }
+.client-marquee-item:focus-visible { outline: 2px solid var(--basix-orange); outline-offset: -8px; }
+.client-logo { display: block; width: min(100%,250px); height: 100%; background-position: center; background-repeat: no-repeat; background-size: contain; }
+.client-logo-clari-lari { width: min(100%,270px); }
+.client-logo-dr-frank { width: min(100%,190px); }
+.client-logo-cluny { width: min(100%,250px); }
+.client-logo-casa-lima { width: min(100%,126px); }
+.client-logo-carreirama { width: min(100%,250px); }
+.client-logo-rebeca-lima { width: min(100%,250px); }
 @keyframes client-marquee { to { transform: translateX(-50%); } }
 .client-logos-section { overflow: hidden; }
 

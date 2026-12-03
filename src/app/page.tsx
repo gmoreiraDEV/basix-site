@@ -83,6 +83,15 @@ const products = [
   },
 ];
 
+const clientLogos = [
+  { name: "Clari e Lari", href: "https://clarielari.show", logo: "https://api.clarielari.show/api/media/media_996d7086945c4554", id: "clari-lari" },
+  { name: "Dr. Franklim Gonçalves", href: "https://drfranklimgoncalves.com.br/", logo: "/assets/img/clients/dr-frank.webp", id: "dr-frank" },
+  { name: "Cluny Gestão", href: "https://clunygestao.com.br/", logo: "/assets/img/clients/cluny.svg", id: "cluny" },
+  { name: "Casa Lima", href: "https://casalima.store", logo: "/assets/img/clients/casa-lima.png", id: "casa-lima" },
+  { name: "Carreirama", href: "https://carreirama.com", logo: "/assets/img/clients/carreirama.png", id: "carreirama" },
+  { name: "Rebeca Lima", href: "https://rebecalimanutri.com.br", logo: "/assets/img/clients/rebeca-lima.png", id: "rebeca-lima" },
+];
+
 export default function BasixDigitalLanding() {
   return (
     <main className="basix-site min-h-screen overflow-x-clip">
@@ -226,11 +235,29 @@ export default function BasixDigitalLanding() {
         </div>
         <div className="client-marquee" aria-label="Clientes Basix">
           <div className="client-marquee-track">
-            {[0, 1, 2, 3].map((copy) => (
-              <div className="client-marquee-item" key={copy} aria-hidden={copy > 0}>
-                <span className="client-logo" role={copy === 0 ? "img" : undefined} aria-label={copy === 0 ? "Clari e Lari Show" : undefined} aria-hidden={copy > 0 ? true : undefined} />
-              </div>
-            ))}
+            {[...clientLogos, ...clientLogos].map((client, index) => {
+              const isClone = index >= clientLogos.length;
+              return (
+                <a
+                  className="client-marquee-item"
+                  href={client.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={isClone ? undefined : `Visitar ${client.name}`}
+                  aria-hidden={isClone ? true : undefined}
+                  tabIndex={isClone ? -1 : undefined}
+                  key={`${client.id}-${isClone ? "clone" : "original"}`}
+                >
+                  <span
+                    className={`client-logo client-logo-${client.id}`}
+                    role="img"
+                    aria-label={isClone ? undefined : client.name}
+                    aria-hidden={isClone ? true : undefined}
+                    style={{ backgroundImage: `url("${client.logo}")` }}
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
