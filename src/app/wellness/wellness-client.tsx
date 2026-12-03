@@ -84,7 +84,7 @@ export default function WellnessPage() {
         setStatus("success");
       } else {
         setStatus("error");
-        setError(result.status === "duplicate" ? "Este e-mail já está registrado. Entre em contato pelo WhatsApp para revisar sua solução." : "Não conseguimos confirmar o envio. Tente novamente ou fale com a Basix pelo WhatsApp.");
+        setError("Não conseguimos confirmar o envio. Tente novamente ou fale com a Basix pelo WhatsApp.");
       }
     } catch {
       setStatus("error");

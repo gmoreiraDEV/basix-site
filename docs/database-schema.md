@@ -4,7 +4,7 @@ The `/api/submit-form` endpoint stores submissions in a `leads` table with the f
 
 - `id` (BIGSERIAL, primary key)
 - `name` (TEXT, required)
-- `email` (TEXT, required, unique)
+- `email` (TEXT, required; multiple submissions from the same email are allowed)
 - `whatsapp` (TEXT, optional)
 - `company` (TEXT, optional)
 - `revenue` (TEXT, optional)
@@ -14,14 +14,14 @@ The `/api/submit-form` endpoint stores submissions in a `leads` table with the f
 
 ## Indexes
 - `PRIMARY KEY` on `id` (implicit clustered index)
-- `UNIQUE` index on `email` to prevent duplicate submissions (queried during inserts)
+- No uniqueness constraint on `email`; each submission is stored as a separate lead.
 
 ## Example DDL
 ```sql
 CREATE TABLE leads (
   id          BIGSERIAL PRIMARY KEY,
   name        TEXT NOT NULL,
-  email       TEXT NOT NULL UNIQUE,
+  email       TEXT NOT NULL,
   whatsapp    TEXT,
   company     TEXT,
   revenue     TEXT,
@@ -30,3 +30,7 @@ CREATE TABLE leads (
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ```
+
+## Existing production databases
+
+Apply `migrations/20261203_allow_repeat_leads.sql` once to remove the legacy email uniqueness constraint. Existing lead rows are preserved.

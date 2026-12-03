@@ -144,21 +144,6 @@ export async function POST(req: NextRequest) {
     const client = await pool.connect();
 
     try {
-      const existing = await client.query(
-        "SELECT id FROM leads WHERE email = $1 LIMIT 1",
-        [email]
-      );
-
-      if (existing.rows.length > 0) {
-        return NextResponse.json(
-          {
-            status: "duplicate",
-            message: "Este e-mail já foi registrado. Obrigado pelo interesse!",
-          },
-          { status: 400 }
-        );
-      }
-
       await client.query(
         `INSERT INTO leads (name, email, whatsapp, company, revenue, message, source)
          VALUES ($1, $2, $3, $4, $5, $6, $7)`,
