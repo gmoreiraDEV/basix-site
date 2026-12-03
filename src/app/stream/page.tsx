@@ -37,7 +37,7 @@ export default function BasixStreamPage() {
             <Link href="/#processo">Como trabalhamos</Link><Link href="/#possibilidades">O que criamos</Link>
             <details className="products-menu"><summary>Produtos</summary><div className="products-menu-panel"><Link href="/stream">Basix Stream <ArrowUpRight size={14} /></Link><Link href="/wellness">Basix Wellness <ArrowUpRight size={14} /></Link></div></details>
           </nav>
-          <a className="button button-small button-dark" href="#go-to-ai">Quero conhecer o Basix Stream <ArrowUpRight size={15} /></a>
+          <a className="button button-small button-dark" href="#go-to-ai">Contato <ArrowUpRight size={15} /></a>
         </div>
       </header>
 
@@ -52,8 +52,13 @@ export default function BasixStreamPage() {
           </div>
           <div className="stream-visual" aria-hidden="true">
             <div className="stream-visual-index">B / STREAM</div>
-            <div className="stream-screen"><span className="stream-play-mark" /><span className="stream-screen-line" /><span className="stream-screen-caption">CONTEÚDO SOB SUA MARCA</span></div>
-            <div className="stream-visual-note">Sua marca · seu conteúdo · seu público</div>
+            <div className="stream-diagram">
+              <span className="stream-node stream-node-one" /><span className="stream-node stream-node-two" /><span className="stream-node stream-node-three" />
+              <span className="stream-flow stream-flow-one" /><span className="stream-flow stream-flow-two" />
+              <span className="stream-core">B</span>
+              <span className="stream-diagram-caption">ESTUDO DE EXPERIÊNCIA</span>
+            </div>
+            <div className="stream-visual-note">Marca <i /> Conteúdo <i /> Audiência</div>
           </div>
         </div>
       </section>
